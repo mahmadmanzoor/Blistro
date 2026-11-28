@@ -1,7 +1,7 @@
 .PHONY: install db test lint api worker corpus dataset eval eval-smoke explain
 
 install:
-	uv sync --extra local-rerank
+	uv sync
 
 db:
 	docker compose up -d db

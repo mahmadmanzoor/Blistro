@@ -24,7 +24,7 @@ create table if not exists rag_chunks (
   heading      text,
   content      text not null,
   token_count  int  not null,
-  embedding    vector(1536) not null,
+  embedding    vector({{EMBEDDING_DIMS}}) not null,  -- set from EMBEDDING_DIMS
   tsv          tsvector generated always as (
                  to_tsvector('english', coalesce(heading, '') || ' ' || content)
                ) stored,

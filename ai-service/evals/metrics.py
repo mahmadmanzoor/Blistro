@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
+from app.agent.llm import JSON
 from app.embeddings import Embedder, cosine
 
 
@@ -69,14 +70,14 @@ def average_precision(relevant: list[bool]) -> float:
 async def faithfulness(llm, answer: str, context: str) -> float | None:
     if not context.strip():
         return None
-    f = await llm.with_structured_output(Faithfulness).ainvoke(
+    f = await llm.with_structured_output(Faithfulness, method=JSON).ainvoke(
         [("system", FAITH_PROMPT), ("human", f"CONTEXT:\n{context[:20000]}\n\nANSWER:\n{answer}")]
     )
     return f.supported_claims / f.total_claims if f.total_claims else 1.0
 
 
 async def response_relevancy(llm, embedder: Embedder, question: str, answer: str) -> float:
-    g = await llm.with_structured_output(GeneratedQuestions).ainvoke(
+    g = await llm.with_structured_output(GeneratedQuestions, method=JSON).ainvoke(
         [("system", RELEVANCY_PROMPT), ("human", f"ANSWER:\n{answer}")]
     )
     if g.noncommittal or not g.questions:
@@ -93,7 +94,7 @@ def _numbered(chunks: list[str]) -> str:
 async def context_precision(llm, question: str, reference: str, chunks: list[str]) -> float:
     if not chunks:
         return 0.0
-    v = await llm.with_structured_output(ChunkVerdicts).ainvoke(
+    v = await llm.with_structured_output(ChunkVerdicts, method=JSON).ainvoke(
         [
             ("system", PRECISION_PROMPT),
             (
@@ -109,7 +110,7 @@ async def context_precision(llm, question: str, reference: str, chunks: list[str
 async def context_recall(llm, reference: str, chunks: list[str]) -> float:
     if not chunks:
         return 0.0
-    a = await llm.with_structured_output(Attribution).ainvoke(
+    a = await llm.with_structured_output(Attribution, method=JSON).ainvoke(
         [("system", RECALL_PROMPT), ("human", f"REFERENCE: {reference}\n\n{_numbered(chunks)}")]
     )
     if not a.total_statements:

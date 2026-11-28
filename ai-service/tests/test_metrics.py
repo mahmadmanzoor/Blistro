@@ -12,7 +12,7 @@ class Judge:
     def __init__(self, **by_schema):
         self.by_schema = by_schema
 
-    def with_structured_output(self, schema):
+    def with_structured_output(self, schema, **_):
         outer = self
 
         class _Runner:

@@ -24,7 +24,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.agent.llm import chat_model
+from app.agent.llm import JSON, chat_model
 from app.ingest.pdf import parse_pdf
 from scripts.ingest_local import doc_id_for
 
@@ -88,7 +88,7 @@ async def questions_for(path: Path, per_doc: int, rng: random.Random) -> list[It
     # Skip front matter: the first pages are covers, contents and forewords.
     pages = [p for p in pages if p > 3] or pages
     rng.shuffle(pages)
-    llm = chat_model().with_structured_output(QA)
+    llm = chat_model(effort="low").with_structured_output(QA, method=JSON)
     items: list[Item] = []
     sem = asyncio.Semaphore(6)
 

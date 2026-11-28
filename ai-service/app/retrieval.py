@@ -165,7 +165,7 @@ _cross_encoder = None
 def _local_scores(query: str, docs: list[str]) -> list[float]:
     global _cross_encoder
     if _cross_encoder is None:
-        from sentence_transformers import CrossEncoder  # optional extra: local-rerank
+        from sentence_transformers import CrossEncoder  # loaded on first use
 
         _cross_encoder = CrossEncoder(get_settings().local_rerank_model, max_length=512)
     return [float(x) for x in _cross_encoder.predict([(query, d) for d in docs], batch_size=16)]
@@ -215,7 +215,7 @@ async def search(
     embedder = embedder or get_embedder()
 
     async def vec() -> list[Hit]:
-        [qv] = await embedder.embed([query])
+        qv = await embedder.embed_query(query)
         return await vector_search(user_id, qv, strategy, n, document_ids, pages)
 
     if mode == "vector":

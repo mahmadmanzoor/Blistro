@@ -162,12 +162,12 @@ async def chat(
                 chunk, meta = data
                 if (
                     isinstance(chunk, AIMessageChunk)
-                    and chunk.content
+                    and chunk.text
                     and ANSWER_TAG in (meta.get("tags") or [])
                 ):
                     if first_token is None:
                         first_token = time.perf_counter() - started
-                    yield ServerSentEvent(event="token", data={"text": chunk.content})
+                    yield ServerSentEvent(event="token", data={"text": chunk.text})
             elif kind == "custom":
                 yield ServerSentEvent(event=data.get("type", "progress"), data=data)
             elif kind == "updates":

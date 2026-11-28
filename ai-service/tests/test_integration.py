@@ -134,8 +134,8 @@ async def test_api_auth_and_scoping(api):
 
 
 # ---------------------------------------------------------------- agent graph
-# A scripted stand-in for ChatOpenAI, so the whole graph (routing, grading,
-# tool loop, grounding, citations, Postgres checkpointer) runs without OpenAI.
+# A scripted stand-in for ChatAnthropic, so the whole graph (routing, grading,
+# tool loop, grounding, citations, Postgres checkpointer) runs without the Anthropic API.
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage  # noqa: E402
 
@@ -149,7 +149,7 @@ class FakeLLM:
         self.schema = None
         self.tools = False
 
-    def with_structured_output(self, schema):
+    def with_structured_output(self, schema, **_):
         clone = FakeLLM(self.script)
         clone.schema = schema
         return clone

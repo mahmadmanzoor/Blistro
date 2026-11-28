@@ -37,7 +37,7 @@ from pydantic import BaseModel, Field
 
 from app import db, retrieval
 from app.agent.graph import ANSWER_TAG, build_graph
-from app.agent.llm import chat_model
+from app.agent.llm import JSON, chat_model
 from app.agent.prompts import NOT_FOUND
 from app.config import get_settings
 from app.embeddings import get_embedder
@@ -151,7 +151,7 @@ async def run_agent(graph, item: Item, doc_ids: list[str]) -> dict:
             if (
                 ttft is None
                 and isinstance(chunk, AIMessageChunk)
-                and chunk.content
+                and chunk.text
                 and ANSWER_TAG in (meta.get("tags") or [])
             ):
                 ttft = (time.perf_counter() - started) * 1000
@@ -168,7 +168,7 @@ async def run_agent(graph, item: Item, doc_ids: list[str]) -> dict:
 
 
 async def judge(item: Item, out: dict) -> dict:
-    judge_llm = chat_model(model=get_settings().judge_model)
+    judge_llm = chat_model(model=get_settings().judge_model, effort="low")
     not_found = out["answer"].strip().startswith(NOT_FOUND[:20])
     # Context metrics score the retriever on the active config, independent of
     # what the agent then did with it.
@@ -179,7 +179,7 @@ async def judge(item: Item, out: dict) -> dict:
         metrics.response_relevancy(judge_llm, get_embedder(), item.question, out["answer"]),
         metrics.context_precision(judge_llm, item.question, item.answer, chunks),
         metrics.context_recall(judge_llm, item.answer, chunks),
-        judge_llm.with_structured_output(Correctness).ainvoke(
+        judge_llm.with_structured_output(Correctness, method=JSON).ainvoke(
             [
                 ("system", CORRECT_PROMPT),
                 (
@@ -356,10 +356,13 @@ def report(split: str, n: int, retrieval_rows: list[dict], e2e: dict | None, k: 
         )
     if e2e:
         f = e2e["faithfulness"]
+        # Name the reranker that actually ran: Cohere without a key falls back to none.
+        reranker = s.rerank_provider if s.rerank_enabled else "none"
+        if reranker == "cohere" and not s.cohere_api_key:
+            reranker = "none"
         lines += [
             "",
-            f"## End-to-end agent (active config: {s.active_strategy}/hybrid/"
-            f"rerank={s.rerank_provider if s.rerank_enabled else 'none'})",
+            f"## End-to-end agent (active config: {s.active_strategy}/hybrid/rerank={reranker})",
             "",
             "| metric | value |",
             "|---|---|",

@@ -116,7 +116,7 @@ async def summarize_document(
     if cur:
         groups.append(cur)
 
-    llm = chat_model()
+    llm = chat_model(fast=True, effort="low")
     focus_note = f" Focus on: {focus}." if focus else ""
 
     async def summarise(group: list[dict]) -> str:
@@ -131,7 +131,7 @@ async def summarize_document(
                 ("human", text),
             ]
         )
-        return str(msg.content)
+        return msg.text
 
     partials = await asyncio.gather(*(summarise(g) for g in groups[:12]))
     if len(partials) == 1:

@@ -1,0 +1,752 @@
+{
+  "retrieval": [
+    {
+      "config": "fixed/vector/rerank=none",
+      "recall": 0.7619047619047619,
+      "mrr": 0.6190476190476192,
+      "doc_recall": 1.0,
+      "p50_ms": 73.47720814868808,
+      "p95_ms": 101.25370905734599
+    },
+    {
+      "config": "fixed/fulltext/rerank=none",
+      "recall": 0.8571428571428571,
+      "mrr": 0.5873015873015873,
+      "doc_recall": 1.0,
+      "p50_ms": 44.7313750628382,
+      "p95_ms": 113.78145799972117
+    },
+    {
+      "config": "fixed/hybrid/rerank=none",
+      "recall": 0.8571428571428571,
+      "mrr": 0.6626984126984128,
+      "doc_recall": 1.0,
+      "p50_ms": 83.28500017523766,
+      "p95_ms": 140.7127920538187
+    },
+    {
+      "config": "recursive/vector/rerank=none",
+      "recall": 0.8095238095238095,
+      "mrr": 0.7142857142857143,
+      "doc_recall": 1.0,
+      "p50_ms": 105.35945789888501,
+      "p95_ms": 318.4967921115458
+    },
+    {
+      "config": "recursive/fulltext/rerank=none",
+      "recall": 0.9047619047619048,
+      "mrr": 0.588888888888889,
+      "doc_recall": 1.0,
+      "p50_ms": 67.02474993653595,
+      "p95_ms": 101.35808400809765
+    },
+    {
+      "config": "recursive/hybrid/rerank=none",
+      "recall": 0.9523809523809523,
+      "mrr": 0.769047619047619,
+      "doc_recall": 1.0,
+      "p50_ms": 107.60283400304615,
+      "p95_ms": 162.54608309827745
+    },
+    {
+      "config": "semantic/vector/rerank=none",
+      "recall": 0.8571428571428571,
+      "mrr": 0.5571428571428572,
+      "doc_recall": 1.0,
+      "p50_ms": 77.08654110319912,
+      "p95_ms": 107.4617498088628
+    },
+    {
+      "config": "semantic/fulltext/rerank=none",
+      "recall": 0.7619047619047619,
+      "mrr": 0.5674603174603176,
+      "doc_recall": 0.9523809523809523,
+      "p50_ms": 47.57841699756682,
+      "p95_ms": 106.91929096356034
+    },
+    {
+      "config": "semantic/hybrid/rerank=none",
+      "recall": 0.8571428571428571,
+      "mrr": 0.6626984126984127,
+      "doc_recall": 1.0,
+      "p50_ms": 84.3256670050323,
+      "p95_ms": 130.97679195925593
+    }
+  ],
+  "e2e": {
+    "n": 21,
+    "errors": 0,
+    "correct_rate": 0.9047619047619048,
+    "mean_correctness": 4.619047619047619,
+    "faithfulness": 1.0,
+    "response_relevancy": 0.7745550681416097,
+    "context_precision": 0.7894179894179894,
+    "context_recall": 0.9047619047619048,
+    "citation_accuracy": 0.9047619047619048,
+    "not_found_rate": 0.0,
+    "ttft_p50_ms": 3662.0903329458088,
+    "ttft_p95_ms": 5094.5420421194285,
+    "total_p50_ms": 6419.694792013615,
+    "total_p95_ms": 9162.117958068848
+  },
+  "rows": [
+    {
+      "id": "q003",
+      "question": "Which CSF 2.0 subcategory ID covers estimating and validating an incident's magnitude?",
+      "answer": "The closest match in the passages is **DE.AE-04**: \"The estimated impact and scope of adverse events are understood\" [pp. 26-27]. It sits under Adverse Event Analysis (DE.AE) [pp. 26-27].\n\nThe passages have no subcategory that covers both estimating and validating an incident's magnitude. Other nearby subcategories cover only part of it:\n- **RS.MA-02**: \"Incident reports are triaged and validated\" [pp. 26-27]. This covers validation, but it doesn't mention magnitude, impact, or scope.\n- **RS.MA-03**: \"Incidents are categorized and prioritized\" [pp. 26-27].\n\nIf you mean estimating impact and scope, DE.AE-04 is the answer. If you mean validating incident reports, it's RS.MA-02.",
+      "context": "[S1] (NIST.CSWP.29.pdf, p. 26-27) \u2014 Table 1. CSF 2.0 Core Function and Category names and identifiers\no DE.CM-09: Computing hardware and software, runtime environments, and their data\nare monitored to find potentially adverse events\n\u2022 Adverse Event Analysis (DE.AE): Anomalies, indicators of compromise, and other\npotentially adverse events are analyzed to characterize the events and detect cybersecurity\nincidents\no DE.AE-02: Potentially adverse events are analyzed to better understand associated\nactivities\no DE.AE-03: Information is correlated from multiple sources\no DE.AE-04: The estimated impact and scope of adverse events are understood\no DE.AE-06: Information on adverse events is provided to authorized staff and tools\no DE.AE-07: Cyber threat intelligence and other contextual information are integrated into\nthe analysis\no DE.AE-08: Incidents are declared when adverse events meet the defined incident\ncriteria\n21\nNIST CSWP 29\nThe NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\nRESPOND (RS): Actions regarding a detected cybersecurity incident are taken\n\u2022 Incident Management (RS.MA): Responses to detected cybersecurity incidents are\nmanaged\no RS.MA-01: The incident response plan is executed in coordination with relevant third\nparties once an incident is declared\no RS.MA-02: Incident reports are triaged and validated\no RS.MA-03: Incidents are categorized and prioritized\no RS.MA-04: Incidents are escalated or elevated as needed\no RS.MA-05: The criteria for initiating incident recovery are applied\n\u2022 Incident Analysis (RS.AN): Investigations are conducted to ensure effective response and\nsupport forensics and recovery activities\no RS.AN-03: Analysis is performed to establish what has taken place during an incident\nand the root cause of the incident",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.CSWP.29",
+          "document_name": "NIST.CSWP.29.pdf",
+          "page_start": 26,
+          "page_end": 27
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 5548.9612920209765,
+      "total_ms": 8844.97774997726,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.7871529916341234,
+      "context_precision": 0.25,
+      "context_recall": 0.0,
+      "correctness": 1,
+      "correct": false,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The reference answer is RS.AN-08 (an incident's magnitude is estimated and validated). The answer gives DE.AE-04 as the closest match and says no subcategory covers both estimating and validating magnitude, which is wrong. It never mentions RS.AN-08, so it contradicts the reference."
+    },
+    {
+      "id": "q007",
+      "question": "Under the simplified method for business use of the home, what is the maximum total square footage allowed if you conduct more than one qualified business?",
+      "answer": "The maximum is 300 square feet across all of your qualified businesses combined. [p. 11]\n\n- You allocate the actual square footage used, up to that 300 square foot maximum, among your qualified business uses in a reasonable manner. [p. 11]\n- You can't allocate more square feet to a business than you actually use for it. [p. 11]\n- Your election to use the simplified method applies to all of your qualified business uses of that home. [p. 10]",
+      "context": "[S1] (p587.pdf, p. 11) \u2014 Simplified Amount\nExample. Lindsey and Tracy are roommates. Lindsey\nuses 300 square feet of their home for a qualified business\nuse. Tracy uses 200 square feet of their home for a separate qualified business use. Lindsey and Tracy both share\n100 square feet for their respective qualified businesses in\ntheir mutual home. In addition to the portion that they do\nnot share, Lindsey and Tracy can both claim 50 of the 100\nsquare feet or divide the 100 square feet between them in\nany reasonable manner. If divided evenly, Lindsey could\nclaim 250 square feet using the simplified method and\nTracy could claim 150 square feet.\n2. Subtract the expenses from the business that are not\nrelated to the use of the home from the gross income\nrelated to the business use of the home. If these expenses are greater than the gross income from the\nbusiness use of the home, then you cannot take a deduction for this business use of the home. See Gross\nincome limitation, later.\nMore than one qualified business use. If you conduct more than one business qualifying for the deduction,\nyou are limited to a maximum of 300 square feet for all of\nthe businesses. Allocate the actual square footage used\n(up to the maximum of 300 square feet) among your qualified business uses in a reasonable manner. However, do\nnot allocate more square feet to a qualified business use\nthan you actually use for that business.\n3. Take the smaller of the amounts from (1) and (2). This\nis the amount you can deduct for this qualified business use of your home using the simplified method.\n\n[S2] (p587.pdf, p. 11-12) \u2014 Simplified Amount\nAllowable area. In most cases, the allowable area is the\nsmaller of the actual area (in square feet) of your home\nused in conducting the business and 300 square feet.\nYour allowable area may be smaller if you conducted the\nbusiness as a qualified joint venture with your spouse, the\narea used by the business was shared with another qualified business use, you used the home for the business for\nonly part of the year, or the area used by the business\nchanged during the year. You can use the Area Adjustment Worksheet (for simplified method), near the end of\nthis publication, to help you figure your allowable area for\na qualified business use.\nPublication 587 (2025)\n11\nbefore figuring your deduction. The reduced rate will equal\nthe prescribed rate times a fraction. The numerator of the\nfraction is the number of hours that the space was used\nduring the year for daycare and the denominator is the total number of hours during the year that the space was\navailable for all uses. You can use the Daycare Facility\nWorksheet (for simplified method), near the end of this\npublication, to help you figure the reduced rate.\nExample 1. Jay owns a home and files federal income\ntaxes on a calendar year basis. On July 20, Jay began using 420 square feet at the home for a qualified business\nuse. Jay continued to use 420 square feet of the home until the end of the year. The average monthly allowable\nsquare footage is 125 square feet, which is figured using\n300 square feet for each month, August through December, divided by the number of months in the year ((0 + 0 +\n0 + 0 + 0 + 0 + 0 + 300 + 300 + 300 + 300 + 300)/12).\n\n[S3] (p587.pdf, p. 10) \u2014 Using the Simplified Method\nYou choose whether or not to figure your deduction using\nthe simplified method each tax year. Make the election for\na home by using the simplified method to figure the deduction for the qualified business use of that home on a\ntimely filed, original federal income tax return. An election\nfor a tax year, once made, is irrevocable. A change from\nusing the simplified method in one year to actual expenses in a succeeding tax year, or vice versa, is not a\nchange in method of accounting and does not require the\nconsent of the Commissioner.\nThe simplified method is an alternative to the calculation,\nallocation, and substantiation of actual expenses. In most\ncases, you will figure your deduction by multiplying $5, the\nprescribed rate, by the area of your home used for a qualified business use. The area you use to figure your deduction is limited to 300 square feet. See Simplified Amount,\nlater, for information about figuring the amount of the deduction.\nShared use. If you share your home with someone else\nwho also uses the home in a business that qualifies for\nthis deduction, each of you makes your own election.\nFor more information about the simplified method, see\nRevenue Procedure 2013-13, 2013-06 I.R.B. 478, available at IRS.gov/irb/2013-06_IRB#RP-2013-13.\nMore than one qualified business use. If you conduct\nmore than one business that qualifies for this deduction in\nyour home, your election to use the simplified method applies to all your qualified business uses of that home.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-p587",
+          "document_name": "p587.pdf",
+          "page_start": 11,
+          "page_end": 11
+        },
+        {
+          "label": "S3",
+          "document_id": "eval-p587",
+          "document_name": "p587.pdf",
+          "page_start": 10,
+          "page_end": 10
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 4885.678249876946,
+      "total_ms": 6776.988291880116,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8490563854148698,
+      "context_precision": 0.7000000000000001,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer states the 300 sq ft combined maximum and the reasonable allocation without exceeding the actual space used for each business, matching the reference. The extra detail about the election applying to all qualified business uses is correct and does not contradict it."
+    },
+    {
+      "id": "q011",
+      "question": "What must you do when a single bill, such as a hotel charge, combines the cost of entertainment with other services like lodging?",
+      "answer": "You must allocate that expense between the cost of the entertainment and the cost of the other services, and you must have a reasonable basis for making the allocation [p. 13]. For example, if a hotel includes entertainment in its lounge on the same bill as your room charge, you must allocate your expenses [p. 13].",
+      "context": "[S1] (p463.pdf, p. 13) \u2014 Entertainment / Entertainment\u2014Defined\na. A schedule of the business activities of each day\nof the meeting, and\nb. The number of hours you attended the scheduled\nbusiness activities.\nSeparating costs. If you have one expense that includes the costs of entertainment and other services\n(such as lodging or transportation), you must allocate that\nexpense between the cost of entertainment and the cost\nof other services. You must have a reasonable basis for\nmaking this allocation. For example, you must allocate\nyour expenses if a hotel includes entertainment in its\nlounge on the same bill with your room charge.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-p463",
+          "document_name": "p463.pdf",
+          "page_start": 13,
+          "page_end": 13
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 4424.976417096332,
+      "total_ms": 5999.650459038094,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8144983958411416,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer states the same facts as the reference: allocate the expense between entertainment and other services on a reasonable basis, with the same hotel lounge and room charge example. The page citations are harmless extra detail."
+    },
+    {
+      "id": "q015",
+      "question": "Who qualifies as being in the transportation industry for purposes of using the special standard meal allowance rate?",
+      "answer": "You are in the transportation industry for this purpose if your work meets both of these conditions [p. 8]:\n\n- It directly involves moving people or goods by airplane, barge, bus, ship, train, or truck [p. 8].\n- It regularly requires you to travel away from home and, during any single trip, usually involves travel to areas eligible for different standard meal allowance rates [p. 8].\n\nIf you qualify, you can claim a standard meal allowance of $80 per day ($86 for travel outside the continental United States) in 2025 [p. 8]. If you choose the special rate for any trip, you must use it for all trips you take that year, rather than the regular standard meal allowance rates [p. 8].",
+      "context": "[S1] (p463.pdf, p. 8) \u2014 Trip Primarily for Business\nSpecial rate for transportation workers. You can\nuse a special standard meal allowance if you work in the\ntransportation industry. You are in the transportation industry if your work:\n\u2022 Directly involves moving people or goods by airplane,\nbarge, bus, ship, train, or truck; and\n\u2022 Regularly requires you to travel away from home and,\nduring any single trip, usually involves travel to areas\neligible for different standard meal allowance rates.\nIf this applies, you can claim a standard meal allowance of\n$80 per day ($86 for travel outside the continental United\nStates) in 2025.\nYou can deduct all of your travel expenses if your trip was\nentirely business related. If your trip was primarily for business and, while at your business destination, you extended your stay for a vacation, made a personal side trip, or\nhad other personal activities, you can deduct only your\nbusiness-related travel expenses. These expenses include the travel costs of getting to and from your business\ndestination and any business-related expenses at your\nbusiness destination.\nUsing the special rate for transportation workers eliminates the need for you to determine the standard meal allowance for every area where you stop for sleep or rest. If\nyou choose to use the special rate for any trip, you must\nuse the special rate (and not use the regular standard\nmeal allowance rates) for all trips you take that year.\nTravel for days you depart and return. For both the\nday you depart for and the day you return from a business\ntrip, you must prorate the standard meal allowance (figure",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-p463",
+          "document_name": "p463.pdf",
+          "page_start": 8,
+          "page_end": 8
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3721.8067080248147,
+      "total_ms": 6416.392415994778,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.7992989020075209,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer restates all key facts from the reference: work directly involves moving people or goods by airplane, barge, bus, ship, train, or truck, and regularly requires travel away from home, usually to areas with different standard meal allowance rates. The additional details about rates and usage are extra and do not contradict the reference."
+    },
+    {
+      "id": "q019",
+      "question": "How should a usability evaluation of a selected authenticator be conducted, in terms of users, goals and tasks, and context of use?",
+      "answer": "A usability evaluation of the selected authenticator is described as a critical component of implementation. It should be conducted with:\n\n- **Users:** representative users [p. 61].\n- **Goals and tasks:** realistic goals and tasks [p. 61].\n- **Context of use:** appropriate contexts of use [p. 61].\n\nThe passage explains why there is no one-size-fits-all approach. Usability considerations are sensitive to many factors. For example, a font size that works on a desktop may make text scroll off a small OTP device screen [p. 61].",
+      "context": "[S1] (NIST.SP.800-63b.pdf, p. 61) \u2014 Agency-Specific Privacy Compliance\nThe impact of usability across digital systems needs to be considered as part of the risk\nassessment when deciding on the appropriate AAL. Authenticators with a higher AAL\nsometimes offer better usability and should be allowed for use for lower AAL applications.\nLeveraging federation for authentication can alleviate many of the usability issues, though such\nan approach has its own tradeoffs, as discussed in SP 800-63C.\nThis publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b\nThis section provides general usability considerations and possible implementations, but does not\nrecommend specific solutions. The implementations mentioned are examples to encourage\ninnovative technological approaches to address specific usability needs. Furthermore, usability\nconsiderations and their implementations are sensitive to many factors that prevent a one-sizefits-all solution. For example, a font size that works in the desktop computing environment may\nforce text to scroll off of a small OTP device screen. Performing a usability evaluation on the\nselected authenticator is a critical component of implementation. It is important to conduct\nevaluations with representative users, realistic goals and tasks, and appropriate contexts of use.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.SP.800-63b",
+          "document_name": "NIST.SP.800-63b.pdf",
+          "page_start": 61,
+          "page_end": 61
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3662.0903329458088,
+      "total_ms": 6433.517958037555,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.9180727862389372,
+      "context_precision": 0.25,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer states the same three key facts as the reference: representative users, realistic goals and tasks, and appropriate contexts of use. The extra detail about why there is no one-size-fits-all approach is additional and does not contradict the reference."
+    },
+    {
+      "id": "q023",
+      "question": "In the AI RMF, what do the two inner circles and the outer circle of the lifecycle and key dimensions figure represent?",
+      "answer": "The figure is Figure 2, \"Lifecycle and Key Dimensions of an AI System.\" Its two inner circles show the AI system's key dimensions, and its outer circle shows the AI lifecycle stages [pp. 14-15][pp. 5-6].\n\n- **Inner circles (key dimensions):** These are based on the OECD's classification of AI lifecycle activities into socio-technical dimensions, slightly modified by NIST [p. 14]. The dimensions displayed are Application Context, Data and Input, AI Model, and Task and Output [p. 14]. The People & Planet dimension sits at the center of the figure [pp. 14-15].\n- **Outer circle (lifecycle stages):** It represents the AI lifecycle stages [pp. 14-15][pp. 5-6]. The caption says risk management efforts ideally start with the Plan and Design function in the application context and continue throughout the lifecycle [pp. 14-15].",
+      "context": "[S1] (NIST.AI.100-1.pdf, p. 14-15) \u2014 Part 1: Foundational Information\nThe People & Planet dimension at the center of Figure 2 represents human rights and the\nbroader well-being of society and the planet. The AI actors in this dimension comprise\na separate AI RMF audience who informs the primary audience. These AI actors may include trade associations, standards developing organizations, researchers, advocacy groups,\nPage 9\nNIST AI 100-1\nAI RMF 1.0\nFig. 2. Lifecycle and Key Dimensions of an AI System. Modified from OECD (2022) OECD\nFramework for the Classification of AI systems \u2014 OECD Digital Economy Papers. The two inner\ncircles show AI systems\u2019 key dimensions and the outer circle shows AI lifecycle stages. Ideally,\nrisk management efforts start with the Plan and Design function in the application context and are\nperformed throughout the AI system lifecycle. See Figure 3 for representative AI actors.\nenvironmental groups, civil society organizations, end users, and potentially impacted individuals and communities. These actors can:\n\u2022 assist in providing context and understanding potential and actual impacts;\n\u2022 be a source of formal or quasi-formal norms and guidance for AI risk management;\n\u2022 designate boundaries for AI operation (technical, societal, legal, and ethical); and\n\u2022 promote discussion of the tradeoffs needed to balance societal values and priorities\nrelated to civil liberties and rights, equity, the environment and the planet, and the\neconomy.\n\n[S2] (NIST.AI.100-1.pdf, p. 5-6) \u2014 List of Figures\nFig. 1\nExamples of potential harms related to AI systems. Trustworthy AI systems\nand their responsible use can mitigate negative risks and contribute to benefits for people, organizations, and ecosystems.\n5\nFig. 2\nLifecycle and Key Dimensions of an AI System. Modified from OECD\n(2022) OECD Framework for the Classification of AI systems \u2014 OECD\nDigital Economy Papers. The two inner circles show AI systems\u2019 key dimensions and the outer circle shows AI lifecycle stages. Ideally, risk management efforts start with the Plan and Design function in the application\ncontext and are performed throughout the AI system lifecycle. See Figure 3\nfor representative AI actors.\n10\nFig. 3\nAI actors across AI lifecycle stages. See Appendix A for detailed descriptions of AI actor tasks, including details about testing, evaluation, verification, and validation tasks. Note that AI actors in the AI Model dimension\n(Figure 2) are separated as a best practice, with those building and using the\nmodels separated from those verifying and validating the models.\n11\nFig. 4\nCharacteristics of trustworthy AI systems. Valid & Reliable is a necessary\ncondition of trustworthiness and is shown as the base for other trustworthiness characteristics. Accountable & Transparent is shown as a vertical box\nbecause it relates to all other characteristics.\n12\nFig. 5\nFunctions organize AI risk management activities at their highest level to\ngovern, map, measure, and manage AI risks. Governance is designed to be\na cross-cutting function to inform and be infused throughout the other three\nfunctions.\n20\nPage ii\nNIST AI 100-1\nAI RMF 1.0\n\n[S3] (NIST.AI.100-1.pdf, p. 14) \u2014 Part 1: Foundational Information\nThe OECD has developed a framework for classifying AI lifecycle activities according to\nfive key socio-technical dimensions, each with properties relevant for AI policy and governance, including risk management [OECD (2022) OECD Framework for the Classification\nof AI systems \u2014 OECD Digital Economy Papers]. Figure 2 shows these dimensions,\nslightly modified by NIST for purposes of this framework. The NIST modification highlights the importance of test, evaluation, verification, and validation (TEVV) processes\nthroughout an AI lifecycle and generalizes the operational context of an AI system.\nAI dimensions displayed in Figure 2 are the Application Context, Data and Input, AI\nModel, and Task and Output. AI actors involved in these dimensions who perform or\nmanage the design, development, deployment, evaluation, and use of AI systems and drive\nAI risk management efforts are the primary AI RMF audience.\nRepresentative AI actors across the lifecycle dimensions are listed in Figure 3 and described\nin detail in Appendix A. Within the AI RMF, all AI actors work together to manage risks\nand achieve the goals of trustworthy and responsible AI. AI actors with TEVV-specific\nexpertise are integrated throughout the AI lifecycle and are especially likely to benefit from\nthe Framework. Performed regularly, TEVV tasks can provide insights relative to technical,\nsocietal, legal, and ethical standards or norms, and can assist with anticipating impacts and\nassessing and tracking emergent risks. As a regular process within an AI lifecycle, TEVV\nallows for both mid-course remediation and post-hoc risk management.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.AI.100-1",
+          "document_name": "NIST.AI.100-1.pdf",
+          "page_start": 14,
+          "page_end": 15
+        },
+        {
+          "label": "S2",
+          "document_id": "eval-NIST.AI.100-1",
+          "document_name": "NIST.AI.100-1.pdf",
+          "page_start": 5,
+          "page_end": 6
+        },
+        {
+          "label": "S3",
+          "document_id": "eval-NIST.AI.100-1",
+          "document_name": "NIST.AI.100-1.pdf",
+          "page_start": 14,
+          "page_end": 14
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 4711.670582881197,
+      "total_ms": 9162.117958068848,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8028183665927523,
+      "context_precision": 0.8333333333333333,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer states that the two inner circles show the AI system's key dimensions and the outer circle shows the AI lifecycle stages, which matches the reference. The extra details about the figure number, the OECD basis, and the specific dimensions are consistent with the AI RMF and do not contradict it."
+    },
+    {
+      "id": "q027",
+      "question": "Why is the scope of NIST SP 800-61r3 different from previous versions of the incident response guide?",
+      "answer": "The scope changed for two main reasons, based on the passages:\n\n- **Details change too quickly to keep in one document.** How to perform incident response activities changes often and varies widely across technologies, environments, and organizations, so it is no longer feasible to capture and maintain that information in a single static publication [p. 11].\n- **Incident response is now part of broader risk management.** Incidents used to be rare, narrow in scope, and resolved in a day or two, so it was realistic to treat response as a separate set of activities carried out by a separate team in a circular life cycle [pp. 12-13]. Today incidents occur frequently, cause far more damage, and often take weeks or months to recover from [pp. 12-13]. Incident response is now considered a critical part of cybersecurity risk management that should be integrated across organizational operations [pp. 12-13].\n\nAs a result, this version focuses on improving cybersecurity risk management across all of the NIST CSF 2.0 Functions to better support an organization's incident response capabilities [p. 11]. It also points readers to other NIST resources, such as the CSF 2.0 publication and the CPRT mappings, for implementation details [p. 11].",
+      "context": "[S1] (NIST.SP.800-61r3.pdf, p. 11) \u2014 1.1. Purpose and Scope\nThis publication seeks to help organizations incorporate cybersecurity incident response\nrecommendations and considerations throughout their cybersecurity risk management\nactivities. It also provides a common language that all organizations can use to communicate\ninternally and externally regarding their incident response plans and activities.\nThe scope of this publication differs significantly from previous versions. Because the details of\nhow to perform incident response activities change so often and vary so much across\ntechnologies, environments, and organizations, it is no longer feasible to capture and maintain\nthat information in a single static publication. Instead, this version focuses on improving\ncybersecurity risk management for all of the NIST Cybersecurity Framework (CSF) 2.0 Functions\n[CSF2.0] to better support an organization\u2019s incident response capabilities.\nReaders are encouraged to utilize other NIST resources in conjunction with this document,\nincluding the CSF 2.0 publication and supplemental resources, the Incident Response project\npage, and mappings to additional sources of information on implementing incident response\nconsiderations available through the NIST Cybersecurity and Privacy Reference Tool (CPRT). An\nexample of a CPRT mapping is associating CSF 2.0 outcomes with NIST Special Publication (SP)\n800-53 controls that can be implemented to help achieve the outcomes. In this way, CSF 2.0\nprovides a common language that facilitates access to a large number of other resources.\nThis publication supersedes SP 800-61r2 (Revision 2), Computer Security Incident Handling\nGuide [SP800-61r2].\n\n[S2] (NIST.SP.800-61r3.pdf, p. 12-13) \u2014 2.1. Incident Response Life Cycle Model / Fig. 1. Previous incident response life cycle model\nFig. 1 depicts the incident response life cycle model illustrated in the previous version of this\npublication [SP800-61r2].\nAt that time, incidents were relatively rare, the scope of most incidents was narrow and welldefined, and incident response and recovery was usually completed within a day or two. Under\nthose conditions, it was realistic to treat incident response as a separate set of activities\nperformed by a separate team of personnel and to depict all incident response activities as part\nof a circular life cycle. Formal post-incident activities would identify needed improvements and\nfeed them into the preparation stage, thus starting the cycle again. Incident response activities\nwere typically intermittent rather than continuous.\nHowever, the current state of incident response has greatly changed since then. Today,\nincidents occur frequently and cause far more damage. Recovering from them often takes\nweeks or months due to their breadth, complexity, and dynamic nature. Incident response is\nnow considered a critical part of cybersecurity risk management that should be integrated\nacross organizational operations. The lessons learned during incident response should often be\nshared as soon as they are identified, not delayed until after recovery concludes. Continuous\nimprovement is increasingly necessary for all facets of cybersecurity risk management in order\nto keep up with modern threats.\n4\nNIST SP 800-61r3\nIncident Response Recommendations and\nApril 2025\nConsiderations for Cyber Risk Management\nFig. 2 shows a high-level incident response life cycle model based on the six CSF 2.0 Functions,\nwhich organize cybersecurity outcomes at their highest level:\n\u2022 Govern (GV): The organization\u2019s cybersecurity risk management strategy, expectations,\nand policy are established, communicated, and monitored.\n\n[S3] (NIST.SP.800-61r3.pdf, p. 9) \u2014 Executive Summary\nIncident response is a critical part of cybersecurity risk management and should be integrated\nacross organizational operations. All six NIST Cybersecurity Framework (CSF) 2.0 Functions play\nvital roles in incident response:\n\u2022 Govern, Identify, and Protect help organizations prevent some incidents, prepare to\nhandle incidents that do occur, reduce the impact of those incidents, and improve\nincident response and cybersecurity risk management practices based on lessons\nlearned from those incidents.\n\u2022 Detect, Respond, and Recover help organizations discover, manage, prioritize, contain,\neradicate, and recover from cybersecurity incidents, as well as perform incident\nreporting, notification, and other incident-related communications.\nMany individuals, teams, and third parties hold a wide variety of roles and responsibilities\nacross all of the Functions that support an organization\u2019s incident response. Organizations have\nno direct control over the tactics and techniques used by their adversaries, nor are they certain\nabout the timing of a future incident other than knowing that another incident is inevitable.\nHowever, organizations can use an incident response life cycle framework or model that best\nsuits them to develop strong cybersecurity risk management practices that reduce their risks to\nacceptable levels.\nThis publication uses the CSF 2.0 Functions, Categories, and Subcategories to organize its\nrecommendations, considerations, and other information regarding incident response as a CSF\n2.0 Community Profile. Doing so provides a common taxonomy that is already widely used for\ncommunicating about incident response and cybersecurity risk management and governance.\nThis also enables organizations to access a range of online resources mapped to each Function,\nCategory, and Subcategory through the NIST Cybersecurity and Privacy Reference Tool (CPRT).\nThese resources include mappings to other incident response and cybersecurity risk\nmanagement standards and guidance, as well as sources of implementation guidance that\norganizations can choose to utilize as needed.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.SP.800-61r3",
+          "document_name": "NIST.SP.800-61r3.pdf",
+          "page_start": 11,
+          "page_end": 11
+        },
+        {
+          "label": "S2",
+          "document_id": "eval-NIST.SP.800-61r3",
+          "document_name": "NIST.SP.800-61r3.pdf",
+          "page_start": 12,
+          "page_end": 13
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3537.655666936189,
+      "total_ms": 6748.27245878987,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.7672977906989856,
+      "context_precision": 0.9166666666666666,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer includes both key facts from the reference: details change often and vary across technologies, environments, and organizations so can't be kept in a single static publication, and this version focuses on improving cybersecurity risk management across all CSF 2.0 Functions to support incident response. Extra detail is consistent and does not contradict the reference."
+    },
+    {
+      "id": "q031",
+      "question": "What priority level does the NIST SP 800-61r3 Profile assign to PR.AA-05, covering access permissions, entitlements, and authorizations based on least privilege and separation of duties?",
+      "answer": "The passage layout is a bit ambiguous, but PR.AA-05 appears to be assigned a **Medium** priority. In the table, \"Medium\" follows the PR.AA-05 description, and the accompanying note reads \"N1: See the notes for PR.\" [pp. 29-30]\n\nThe description is: \"Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties.\" [pp. 29-30]",
+      "context": "[S1] (NIST.SP.800-61r3.pdf, p. 29-30) \u2014 Table 2. CSF 2.0 Community Profile part 1: Preparation and Lessons Learned\nPR.AA-04\nIdentity assertions are\nprotected, conveyed, and\nverified\nMedium\nN1: See the notes for PR.\nPR.AA-05\nAccess permissions,\nentitlements, and\nauthorizations are defined in a\npolicy, managed, enforced, and\nreviewed, and incorporate the\nprinciples of least privilege and\nseparation of duties\nMedium\nN1: See the notes for PR.\nPR.AA-06\nPhysical access to assets is\nmanaged, monitored, and\nenforced commensurate with\nrisk\nMedium\nN1: See the notes for PR.\nPR.AT (Awareness\nand Training)\nThe organization\u2019s personnel\nare provided with cybersecurity\nawareness and training so that\nthey can perform their\ncybersecurity-related tasks\nMedium\nN1: See the notes for PR.\nPR.AT-01\nPersonnel are provided with\nawareness and training so that\nthey possess the knowledge and\nskills to perform general tasks\nwith cybersecurity risks in mind\nMedium\nR1: Role-based training should include\nincident-related responsibilities.\nN1: See the notes for PR.\nPR.AT-02\nIndividuals in specialized roles\nare provided with awareness\nand training so that they\npossess the knowledge and\nskills to perform relevant tasks\nwith cybersecurity risks in mind\n21\nNIST SP 800-61r3\nIncident Response Recommendations and\nApril 2025\nConsiderations for Cyber Risk Management\nMedium\nN1: See the notes for PR.\nCSF Element\nCSF Element Description\nPriority\nRecommendations, Considerations, Notes\nPR.DS (Data\nSecurity)",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.SP.800-61r3",
+          "document_name": "NIST.SP.800-61r3.pdf",
+          "page_start": 29,
+          "page_end": 30
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 4576.971957925707,
+      "total_ms": 6419.694792013615,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.7323443643607495,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer states PR.AA-05 is assigned Medium priority, which matches the reference. The hedging about layout ambiguity and the extra detail do not contradict the reference."
+    },
+    {
+      "id": "q035",
+      "question": "What does the CSF element RC.CO (Incident Recovery Communication) specify, and how does it relate to RS.CO communication activities?",
+      "answer": "**RC.CO (Incident Recovery Communication)**\n\n- The CSF element says restoration activities are coordinated with internal and external parties, and it is rated High priority [pp. 42-43].\n- Note N1 says incident recovery communication is a continuation of the communication activities in RS.CO [pp. 42-43].\n\n**Related subcategories under RC.CO**\n- **RC.CO-03:** Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders [pp. 42-43]. The recommendations are:\n  - Securely share recovery information, including restoration progress, consistent with response plans and information sharing agreements [pp. 42-43].\n  - Regularly update senior leadership on recovery status and restoration progress for major incidents [pp. 42-43].\n  - Follow the rules and protocols defined in contracts for incident information sharing between the organization and its suppliers [pp. 42-43].\n  - Coordinate crisis communication between the organization and its critical suppliers [pp. 42-43].\n- **RC.CO-04:** Public updates on incident recovery are shared using approved methods and messaging [pp. 42-43]. The passage cuts off before any recommendations are listed.\n\n**Relationship to RS.CO**\nRS.CO covers incident response reporting and communication, which falls into four categories [p. 38]:\n- Incident coordination\n- Incident notification\n- Public communication\n- Incident information sharing\n\nRS.CO-02 covers notifying internal and external stakeholders of incidents, including following established coordination procedures and complying with notification laws and regulations [p. 38]. Per N1, RC.CO carries these communication activities forward into the recovery phase [pp. 42-43]. The passages don't give a more detailed mapping between the two.",
+      "context": "[S1] (NIST.SP.800-61r3.pdf, p. 42-43) \u2014 Table 3. CSF 2.0 Community Profile part 2: Incident Response\nHigh\nR1: Check restored assets for indicators of\ncompromise, and remediate the root\ncauses of the incident before production\nuse.\nR2: Verify the correctness and adequacy of\nthe restoration actions taken before\nputting a restored system online.\nRC.RP-06\nThe end of incident recovery is\ndeclared based on criteria, and\nincident-related documentation\nis completed\nHigh\nR1: Prepare an after-action report that\ndocuments the incident itself, the response\nand recovery actions taken, and lessons\nlearned.\n34\nNIST SP 800-61r3\nIncident Response Recommendations and\nApril 2025\nConsiderations for Cyber Risk Management\nCSF Element\nCSF Element Description\nPriority\nRecommendations, Considerations, Notes\nRC.CO (Incident\nRecovery\nCommunication)\nRestoration activities are\ncoordinated with internal and\nexternal parties\nHigh\nN1: Incident recovery communication is a\ncontinuation of the communication\nactivities in RS.CO.\nRC.CO-03\nRecovery activities and progress\nin restoring operational\ncapabilities are communicated\nto designated internal and\nexternal stakeholders\nHigh\nR1: Securely share recovery information,\nincluding restoration progress, consistent\nwith response plans and information\nsharing agreements.\nR2: Regularly update senior leadership on\nrecovery status and restoration progress\nfor major incidents.\nR3: Follow the rules and protocols defined\nin contracts for incident information\nsharing between the organization and its\nsuppliers.\nR4: Coordinate crisis communication\nbetween the organization and its critical\nsuppliers.\nRC.CO-04\nPublic updates on incident\nrecovery are shared using\napproved methods and\nmessaging\n\n[S2] (NIST.SP.800-61r3.pdf, p. 38) \u2014 Table 3. CSF 2.0 Community Profile part 2: Incident Response\nHigh\nN1: Incident response reporting and\ncommunication activities tend to fall into\nfour categories. Incident coordination\ninvolves communicating current and\nplanned incident response activities for a\nparticular incident among the internal and\nexternal parties with incident response\nroles and responsibilities. Incident\nnotification involves formally informing\naffected customers, employees, partners,\nregulators, or others about a data breach\nor other incident. Public communication\ninvolves communicating to the public about\nthe status of a particular incident, such as\nresponding to media inquiries. Incident\ninformation sharing involves sharing\ncybersecurity threat information with\nothers, usually voluntarily, based on\nactivity observed within the organization\u2019s\ntechnology assets.\nR1: Organizations should have mechanisms\nin place in advance to coordinate with\naffected parties about incidents when\nneeded.\nRS.CO-02\nInternal and external\nstakeholders are notified of\nincidents\nHigh\nR1: When an incident is analyzed and\nprioritized, the incident response team\nshould coordinate with the appropriate\nindividuals inside and outside of the\norganization so that all who need to be\ninvolved will play their roles.\nR2: Follow established procedures\nconcerning incident coordination that\ninclude what must be reported to whom\nand at what times (e.g., initial notification,\nregular status updates).\nR3: Perform notifications in compliance\nwith the current incident notificationrelated laws and regulations that pertain to\nthe organization\u2019s sectors, geographic\nlocations, customer locations, and any\nother characteristics that apply to the\norganization. Incident notification is an\nevolving topic, and new laws and\nregulations are being established\nfrequently.\n30",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.SP.800-61r3",
+          "document_name": "NIST.SP.800-61r3.pdf",
+          "page_start": 42,
+          "page_end": 43
+        },
+        {
+          "label": "S2",
+          "document_id": "eval-NIST.SP.800-61r3",
+          "document_name": "NIST.SP.800-61r3.pdf",
+          "page_start": 38,
+          "page_end": 38
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3556.6054170485586,
+      "total_ms": 9294.277749955654,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.7771072314173768,
+      "context_precision": 0.7,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer states all key facts from the reference: RC.CO means restoration activities are coordinated with internal and external parties, is rated High priority, and is a continuation of RS.CO communication activities (per Note N1). The extra detail on RC.CO-03, RC.CO-04, and RS.CO does not contradict the reference."
+    },
+    {
+      "id": "q039",
+      "question": "Which section number of the NIST CSF 2.0 covers improving integration with other risk management programs?",
+      "answer": "Section 5.2, titled \"Improving Integration with Other Risk Management Programs,\" covers this topic [pp. 16-17][pp. 17-18].",
+      "context": "[S1] (NIST.CSWP.29.pdf, p. 16-17) \u2014 5.2. Improving Integration with Other Risk Management Programs\nEvery organization faces numerous types of ICT risk (e.g., privacy, supply chain, artificial\nintelligence) and may use frameworks and management tools that are specific to each risk.\nSome organizations integrate ICT and all other risk management efforts at a high level by using\nERM, while others keep the efforts separate to ensure adequate attention on each. Small\n11\nNIST CSWP 29\nThe NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\norganizations by their nature may monitor risk at the enterprise level, while larger companies\nmay maintain separate risk management efforts integrated into the ERM.\nOrganizations can employ an ERM approach to balance a portfolio of risk considerations,\nincluding cybersecurity, and make informed decisions. Executives receive significant input\nabout current and planned risk activities as they integrate governance and risk strategies with\nresults from previous uses of the CSF. The CSF helps organizations to translate their\nterminology for cybersecurity and cybersecurity risk management into general risk\nmanagement language that executives will understand.\nNIST resources that describe the mutual relationship between cybersecurity risk management\nand ERM include:\n\u2022 NIST Cybersecurity Framework 2.0 \u2013 Enterprise Risk Management Quick-Start Guide\n\u2022 NIST Interagency Report (IR) 8286, Integrating Cybersecurity and Enterprise Risk\nManagement (ERM)\n\u2022 IR 8286A, Identifying and Estimating Cybersecurity Risk for Enterprise Risk Management\n\u2022 IR 8286B, Prioritizing Cybersecurity Risk for Enterprise Risk Management\n\u2022 IR 8286C, Staging Cybersecurity Risks for Enterprise Risk Management and Governance\nOversight\n\u2022 IR 8286D, Using Business Impact Analysis to Inform Risk Prioritization and Response\n\n[S2] (NIST.CSWP.29.pdf, p. 17-18) \u2014 5.2. Improving Integration with Other Risk Management Programs\n\u2022 SP 800-221, Enterprise Impact of Information and Communications Technology Risk:\nGoverning and Managing ICT Risk Programs Within an Enterprise Risk Portfolio\n\u2022 SP 800-221A, Information and Communications Technology (ICT) Risk Outcomes:\nIntegrating ICT Risk Management Programs with the Enterprise Risk Portfolio\nAn organization may also find the CSF beneficial for integrating cybersecurity risk management\nwith individual ICT risk management programs, such as:\n\u2022 Cybersecurity risk management and assessment: The CSF can be integrated with\nestablished cybersecurity risk management and assessment programs, such as SP 800-\n37, Risk Management Framework for Information Systems and Organizations, and SP\n800-30, Guide for Conducting Risk Assessments from the NIST Risk Management\nFramework (RMF). For an organization using the NIST RMF and its suite of publications,\nthe CSF can be used to complement the RMF\u2019s approach to selecting and prioritizing\ncontrols from SP 800-53, Security and Privacy Controls for Information Systems and\nOrganizations.\n\u2022 Privacy risks: While cybersecurity and privacy are independent disciplines, their\nobjectives overlap in certain circumstances, as illustrated in Fig. 6.\n12\nNIST CSWP 29\nThe NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.CSWP.29",
+          "document_name": "NIST.CSWP.29.pdf",
+          "page_start": 16,
+          "page_end": 17
+        },
+        {
+          "label": "S2",
+          "document_id": "eval-NIST.CSWP.29",
+          "document_name": "NIST.CSWP.29.pdf",
+          "page_start": 17,
+          "page_end": 18
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3214.9668750353158,
+      "total_ms": 4945.188916055486,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.7058380239662189,
+      "context_precision": 0.95,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer gives Section 5.2, matching the reference. The added title and page citations are extra detail that does not contradict the reference."
+    },
+    {
+      "id": "q043",
+      "question": "According to the AI RMF, how many key socio-technical dimensions does the OECD framework use to classify AI lifecycle activities?",
+      "answer": "The OECD framework classifies AI lifecycle activities according to five key socio-technical dimensions [p. 14].\n\nNote that the passage names only four of them in Figure 2's list: Application Context, Data and Input, AI Model, and Task and Output [p. 14]. The passage doesn't name a fifth dimension, though it does say NIST modified the figure to highlight TEVV processes throughout the lifecycle [p. 14].",
+      "context": "[S1] (NIST.AI.100-1.pdf, p. 14) \u2014 Part 1: Foundational Information\nThe OECD has developed a framework for classifying AI lifecycle activities according to\nfive key socio-technical dimensions, each with properties relevant for AI policy and governance, including risk management [OECD (2022) OECD Framework for the Classification\nof AI systems \u2014 OECD Digital Economy Papers]. Figure 2 shows these dimensions,\nslightly modified by NIST for purposes of this framework. The NIST modification highlights the importance of test, evaluation, verification, and validation (TEVV) processes\nthroughout an AI lifecycle and generalizes the operational context of an AI system.\nAI dimensions displayed in Figure 2 are the Application Context, Data and Input, AI\nModel, and Task and Output. AI actors involved in these dimensions who perform or\nmanage the design, development, deployment, evaluation, and use of AI systems and drive\nAI risk management efforts are the primary AI RMF audience.\nRepresentative AI actors across the lifecycle dimensions are listed in Figure 3 and described\nin detail in Appendix A. Within the AI RMF, all AI actors work together to manage risks\nand achieve the goals of trustworthy and responsible AI. AI actors with TEVV-specific\nexpertise are integrated throughout the AI lifecycle and are especially likely to benefit from\nthe Framework. Performed regularly, TEVV tasks can provide insights relative to technical,\nsocietal, legal, and ethical standards or norms, and can assist with anticipating impacts and\nassessing and tracking emergent risks. As a regular process within an AI lifecycle, TEVV\nallows for both mid-course remediation and post-hoc risk management.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.AI.100-1",
+          "document_name": "NIST.AI.100-1.pdf",
+          "page_start": 14,
+          "page_end": 14
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 5094.5420421194285,
+      "total_ms": 7786.093791946769,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8134426787367062,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer states five key socio-technical dimensions, which matches the reference. The extra note about only four being named in the passage is additional detail and does not contradict the core fact."
+    },
+    {
+      "id": "q047",
+      "question": "What is the prescribed rate per square foot used to figure the home office deduction under the simplified method, and what is the maximum area it can be applied to?",
+      "answer": "The prescribed rate is $5 per square foot, and the area it applies to is limited to 300 square feet.\n\n- **Rate:** In most cases, you figure the deduction by multiplying $5, the prescribed rate, by the area of your home used for a qualified business use [p. 10]. For a daycare that uses space in your home regularly but not exclusively, the rate may be less than $5 [p. 11].\n- **Maximum area:** The area used to figure your deduction is limited to 300 square feet [p. 10]. In most cases, the allowable area is the smaller of the actual area used for the business and 300 square feet [pp. 11-12].\n\nThe allowable area may be smaller in some situations, such as:\n- a qualified joint venture with your spouse\n- space shared with another qualified business use\n- use of the home for only part of the year\n- a change in the area used during the year [pp. 11-12]",
+      "context": "[S1] (p587.pdf, p. 11-12) \u2014 Simplified Amount\nAllowable area. In most cases, the allowable area is the\nsmaller of the actual area (in square feet) of your home\nused in conducting the business and 300 square feet.\nYour allowable area may be smaller if you conducted the\nbusiness as a qualified joint venture with your spouse, the\narea used by the business was shared with another qualified business use, you used the home for the business for\nonly part of the year, or the area used by the business\nchanged during the year. You can use the Area Adjustment Worksheet (for simplified method), near the end of\nthis publication, to help you figure your allowable area for\na qualified business use.\nPublication 587 (2025)\n11\nbefore figuring your deduction. The reduced rate will equal\nthe prescribed rate times a fraction. The numerator of the\nfraction is the number of hours that the space was used\nduring the year for daycare and the denominator is the total number of hours during the year that the space was\navailable for all uses. You can use the Daycare Facility\nWorksheet (for simplified method), near the end of this\npublication, to help you figure the reduced rate.\nExample 1. Jay owns a home and files federal income\ntaxes on a calendar year basis. On July 20, Jay began using 420 square feet at the home for a qualified business\nuse. Jay continued to use 420 square feet of the home until the end of the year. The average monthly allowable\nsquare footage is 125 square feet, which is figured using\n300 square feet for each month, August through December, divided by the number of months in the year ((0 + 0 +\n0 + 0 + 0 + 0 + 0 + 300 + 300 + 300 + 300 + 300)/12).\n\n[S2] (p587.pdf, p. 11) \u2014 Simplified Amount\nArea used by a qualified joint venture. If the qualified business use of the home is also a qualified joint venture, you and your spouse will figure the deduction for the\nbusiness use separately. Split the actual area used in conducting business between you and your spouse in the\nsame manner you split your other tax attributes. Then\neach spouse will figure the allowable area separately. For\nmore information about qualified joint ventures, see Qualified Joint Venture in the Instructions for Schedule C.\nShared use. If you share your home with someone\nelse who uses the home to conduct business that also\nqualifies for this deduction, you may not include the same\nsquare feet to figure your deduction as the other person.\nYou must allocate the shared space between you and the\nother person in a reasonable manner.\n\u2022 The allowable area of your home used in conducting\nthe business. If you did not conduct the business for\nthe entire year in the home or the area changed during\nthe year, you will need to know the allowable area you\nused and the number of days you conducted the business for each month.\n\u2022 The gross income from the business use of your\nhome.\n\u2022 The amount of the business expenses that are not related to the use of your home.\n\u2022 If the qualified business use is for a daycare facility\nthat uses space in your home on a regular (but not exclusive) basis, you will need to know the percentage of\ntime that part of your home is used for daycare.\nTo figure the amount you can deduct for qualified business use of your home using the simplified method, follow\nthese three steps.\n1. Multiply the allowable area by $5 (or less than $5 if the\nqualified business use is for a daycare that uses\nspace in your home on a regular, but not exclusive,\nbasis). See Allowable area and Space used regularly\nfor daycare, later.\n\n[S3] (p587.pdf, p. 10) \u2014 Using the Simplified Method\nYou choose whether or not to figure your deduction using\nthe simplified method each tax year. Make the election for\na home by using the simplified method to figure the deduction for the qualified business use of that home on a\ntimely filed, original federal income tax return. An election\nfor a tax year, once made, is irrevocable. A change from\nusing the simplified method in one year to actual expenses in a succeeding tax year, or vice versa, is not a\nchange in method of accounting and does not require the\nconsent of the Commissioner.\nThe simplified method is an alternative to the calculation,\nallocation, and substantiation of actual expenses. In most\ncases, you will figure your deduction by multiplying $5, the\nprescribed rate, by the area of your home used for a qualified business use. The area you use to figure your deduction is limited to 300 square feet. See Simplified Amount,\nlater, for information about figuring the amount of the deduction.\nShared use. If you share your home with someone else\nwho also uses the home in a business that qualifies for\nthis deduction, each of you makes your own election.\nFor more information about the simplified method, see\nRevenue Procedure 2013-13, 2013-06 I.R.B. 478, available at IRS.gov/irb/2013-06_IRB#RP-2013-13.\nMore than one qualified business use. If you conduct\nmore than one business that qualifies for this deduction in\nyour home, your election to use the simplified method applies to all your qualified business uses of that home.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-p587",
+          "document_name": "p587.pdf",
+          "page_start": 11,
+          "page_end": 12
+        },
+        {
+          "label": "S2",
+          "document_id": "eval-p587",
+          "document_name": "p587.pdf",
+          "page_start": 11,
+          "page_end": 11
+        },
+        {
+          "label": "S3",
+          "document_id": "eval-p587",
+          "document_name": "p587.pdf",
+          "page_start": 10,
+          "page_end": 10
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3301.2932499404997,
+      "total_ms": 7358.157665934414,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8552964117637183,
+      "context_precision": 0.5888888888888889,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer states the $5 per square foot rate and the 300 square foot limit, matching the reference exactly. The extra details about daycare rates and situations that reduce the allowable area are consistent with the reference and do not contradict it."
+    },
+    {
+      "id": "q051",
+      "question": "What is the CSF element description for RS.MA-02 in NIST SP 800-61r3?",
+      "answer": "I couldn't find RS.MA-02 in the documents. The passage provided (S1, Table 3) covers only the Detect Function (DE), DE.CM (Continuous Monitoring), and DE.CM-01, so it doesn't include the description for RS.MA-02. [pp. 31-32]",
+      "context": "[S1] (NIST.SP.800-61r3.pdf, p. 31-32) \u2014 Table 3. CSF 2.0 Community Profile part 2: Incident Response\nCSF Element\nCSF Element Description\nPriority\nRecommendations, Considerations, Notes\nDE (Detect)\nPossible cybersecurity attacks\nand compromises are found and\nanalyzed\nHigh\nN1: The Detect Function encompasses all of\nthe monitoring and analysis activities\nperformed to find and characterize\npotentially adverse events and, in turn, find\ncybersecurity incidents.\nDE.CM\n(Continuous\nMonitoring)\nAssets are monitored to find\nanomalies, indicators of\ncompromise, and other\npotentially adverse events\nHigh\nR1: Continuous monitoring for\nunauthorized activity, deviations from\nexpected activity, and changes in security\nposture should involve the following types\nof assets at all times: networks and\nnetwork services; computing hardware and\nsoftware, runtime environments, and their\ndata; the physical environment; personnel\nactivity and technology usage; and external\nservice provider activities.\nC1: Consider using cyber threat information\nwith continuous monitoring to help identify\npotentially malicious activities that may\nhave otherwise been considered benign.\n23\nNIST SP 800-61r3\nIncident Response Recommendations and\nApril 2025\nConsiderations for Cyber Risk Management\nCSF Element\nCSF Element Description\nPriority\nRecommendations, Considerations, Notes\nR2: Tune the continuous monitoring\ntechnologies to reduce false positives and\nfalse negatives to acceptable levels.\nDE.CM-01\nNetworks and network services\nare monitored to find potentially\nadverse events",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.SP.800-61r3",
+          "document_name": "NIST.SP.800-61r3.pdf",
+          "page_start": 31,
+          "page_end": 32
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3116.452750051394,
+      "total_ms": 5145.660874899477,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "correctness": 1,
+      "correct": false,
+      "citation_ok": false,
+      "not_found": false,
+      "judge_reason": "The answer does not provide the description for RS.MA-02. The reference says it is 'Incident reports are triaged and validated.' The answer only says the information could not be found, so it misses the key fact."
+    },
+    {
+      "id": "q055",
+      "question": "Does Alex's use of a hotel room for occasionally writing up orders and setting up appointments disqualify the in-home office from being a principal place of business?",
+      "answer": "No. Alex's occasional administrative work in a hotel room does not disqualify the home office from being a principal place of business. The passage explains that Alex conducts administrative or management activities in the home office and has no other fixed location where substantial administrative or management activities are conducted. A hotel room is not a fixed location, so using one does not disqualify the home office [p. 5].\n\nAlex's home office is used exclusively and regularly to set up appointments and write up orders and reports, and Alex only occasionally does this from a hotel room while away overnight on business [p. 5]. Because Alex meets all the qualifications, including principal place of business, the expenses (subject to certain limitations) can be deducted for the business use of the home [p. 5].",
+      "context": "[S1] (p587.pdf, p. 5) \u2014 More Than One Trade or Business\nExample 2. Alex is a self-employed sales representative for several different product lines. Alex has an in-home\noffice that is used exclusively and regularly to set up appointments and write up orders and other reports for the\nproducts Alex sells. Alex occasionally writes up orders\nand sets up appointments from a hotel room while away\non business overnight.\nThe same home office can be the principal place of business for two or more separate business activities.\nWhether your home office is the principal place of business for more than one business activity must be determined separately for each of your trade or business activities. You must use the home office exclusively and\nregularly for one or more of the following purposes.\nAlex\u2019s business is selling products to customers at various locations throughout an assigned territory. To make\nthese sales, Alex regularly visits customers to explain the\navailable products and take orders.\n\u2022 As the principal place of business for one or more of\nyour trades or businesses.\n\u2022 As a place to meet or deal with patients, clients, or\ncustomers in the normal course of one or more of your\ntrades or businesses.\n\u2022 If your home office is a separate structure, in connection with one or more of your trades or businesses.\nYou can use your home office for more than one trade\nor business activity, but you cannot use it for any activities\nthat are not related to a trade or business.\n\n[S2] (p587.pdf, p. 5) \u2014 More Than One Trade or Business\nAlex\u2019s home office qualifies as a principal place of business for deducting expenses for its use. Alex conducts administrative or management activities there and has no\nother fixed location where substantial administrative or\nmanagement activities are conducted. The fact that Alex\nconducts some administrative or management activities in\na hotel room (not a fixed location) does not disqualify the\nhome office from being a principal place of business. Alex\nmeets all the qualifications, including principal place of\nbusiness, so the expenses (subject to certain limitations,\nexplained later) can be deducted for the business use of\nthe home.\nPlace To Meet Patients, Clients, or\nCustomers\nExample 3. Taylor is a self-employed anesthesiologist. Taylor spends the majority of the time administering\nanesthesia and postoperative care in three local hospitals.\nOne of the hospitals provides a small shared office where\nTaylor could conduct administrative or management activities.\nIf you meet or deal with patients, clients, or customers in\nyour home in the normal course of your business, even\nthough you also carry on business at another location, you\ncan deduct your expenses for the part of your home used\nexclusively and regularly for business if you meet both the\nfollowing tests.\nTaylor very rarely uses the office the hospital provides\nbut instead uses a room at home that has been converted\nto an office. Taylor uses this room exclusively and regularly to conduct all the following activities.\n\u2022 You physically meet with patients, clients, or customers on your premises.\n\u2022 Their use of your home is substantial and integral to\nthe conduct of your business.\nDoctors, dentists, attorneys, and other professionals\nwho maintain offices in their homes will generally meet\nthis requirement.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-p587",
+          "document_name": "p587.pdf",
+          "page_start": 5,
+          "page_end": 5
+        },
+        {
+          "label": "S2",
+          "document_id": "eval-p587",
+          "document_name": "p587.pdf",
+          "page_start": 5,
+          "page_end": 5
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3767.905500018969,
+      "total_ms": 6343.566708033904,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8327844318315983,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer says No, as the reference does, and gives the same reasoning: a hotel room is not a fixed location, so occasional administrative work there does not disqualify the home office. The extra detail about exclusive and regular use and the deductibility of expenses is consistent with the reference."
+    },
+    {
+      "id": "q059",
+      "question": "How should federal income tax be withheld when supplemental wages are paid together with regular wages but the amount of each isn't specified?",
+      "answer": "Withhold federal income tax as if the total were a single payment for a regular payroll period [p. 24].\n\nFor example, John Peters was paid $1,000 salary plus a $500 commission in February. The employer combined them without identifying them separately and figured withholding on the total of $1,500, which gave $53 from the tables [p. 24].",
+      "context": "[S1] (p15.pdf, p. 24) \u2014 7. Supplemental Wages\nWithholding on supplemental wage payments to an\nemployee who doesn\u2019t receive $1 million of supplemental wages during the calendar year. If the supplemental wages paid to the employee during the calendar\nyear are less than or equal to $1 million, the following rules\napply in determining the amount of income tax to be withheld.\nExample 1. You pay John Peters a base salary on the\nfirst of each month. John\u2019s most recent Form W-4 is from\n2018, and John is single, claims one withholding allowance, and didn\u2019t enter an amount for additional withholding on Form W-4. In January, John is paid $1,000. You decide to use the Wage Bracket Method of withholding.\nUsing Worksheet 3 and the withholding tables in section 3\nof Pub. 15-T, you withhold $2 from this amount. In February, John receives salary of $1,000 plus a commission of\n$500, which you combine with regular wages and don\u2019t\nseparately identify. You figure the withholding based on\nthe total of $1,500. The correct withholding from the tables\nis $53.\nSupplemental wages combined with regular wages.\nIf you pay supplemental wages with regular wages but\ndon\u2019t specify the amount of each, withhold federal income\ntax as if the total were a single payment for a regular payroll period.\nSupplemental wages identified separately from regular wages. If you pay supplemental wages separately (or\ncombine them in a single payment and specify the amount\nof each), the federal income tax withholding method depends partly on whether you withhold income tax from\nyour employee\u2019s regular wages.\n\n[S2] (p15.pdf, p. 24) \u2014 7. Supplemental Wages\nAlso see Revenue Ruling 2008-29, 2008-24 I.R.B. 1149,\navailable at IRS.gov/irb/2008-24_IRB#RR-2008-29.\nsupplemental wages paid during the payroll period\nmade before the current payment of supplemental\nwages, aggregate all the payments of supplemental wages paid during the payroll period with the\nregular wages paid during the payroll period, figure the tax on the total, subtract the tax already\nwithheld from the regular wages and the previous\nsupplemental wage payments, and withhold the\nremaining tax.\n2. If you didn\u2019t withhold income tax from the employee\u2019s\nregular wages in the current or immediately preceding\ncalendar year, use method 1b.\nRegardless of the method you use to withhold income tax\non supplemental wages, they\u2019re subject to social security,\nMedicare, and FUTA taxes.\nWithholding on supplemental wages when an employee receives more than $1 million of supplemental wages from you during the calendar year. Special\nrules apply to the extent supplemental wages paid to any\none employee during the calendar year exceed $1 million.\nIf a supplemental wage payment, together with other supplemental wage payments made to the employee during\nthe calendar year, exceeds $1 million, the excess is subject to withholding at 37% (or the highest rate of income\ntax for the year). Withhold using the 37% rate without regard to the employee\u2019s Form W-4. In determining supplemental wages paid to the employee during the year, include payments from all businesses under common\ncontrol. For more information, see Treasury Decision\n9276, 2006-37 I.R.B. 423, available at IRS.gov/irb/\n2006-37_IRB#TD-9276.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-p15",
+          "document_name": "p15.pdf",
+          "page_start": 24,
+          "page_end": 24
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 4714.401707984507,
+      "total_ms": 6906.687333015725,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8172591215836803,
+      "context_precision": 0.75,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer states the same core fact as the reference: withhold as if the total were a single payment for a regular payroll period. The added example is consistent with that rule and does not contradict it."
+    },
+    {
+      "id": "q063",
+      "question": "In the CSF 2.0, what term describes securing the hardware, software, and services of physical and virtual platforms under the PROTECT Function?",
+      "answer": "The term is **platform security**. The PROTECT Function describes it as \"securing the hardware, software, and services of physical and virtual platforms\" [NIST.CSWP.29.pdf, p. 9]. It appears as the Platform Security (PR.PS) Category, whose hardware, software (e.g., firmware, operating systems, applications), and services are managed consistent with the organization's risk strategy to protect their confidentiality, integrity, and availability [NIST.CSWP.29.pdf, p. 25].",
+      "context": "[S1] (NIST.CSWP.29.pdf, p. 25) \u2014 Table 1. CSF 2.0 Core Function and Category names and identifiers\nNIST CSWP 29\nThe NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\no PR.AA-05: Access permissions, entitlements, and authorizations are defined in a policy,\nmanaged, enforced, and reviewed, and incorporate the principles of least privilege and\nseparation of duties\no PR.AA-06: Physical access to assets is managed, monitored, and enforced\ncommensurate with risk\n\u2022 Awareness and Training (PR.AT): The organization\u2019s personnel are provided with\ncybersecurity awareness and training so that they can perform their cybersecurity-related\ntasks\no PR.AT-01: Personnel are provided with awareness and training so that they possess the\nknowledge and skills to perform general tasks with cybersecurity risks in mind\no PR.AT-02: Individuals in specialized roles are provided with awareness and training so\nthat they possess the knowledge and skills to perform relevant tasks with cybersecurity\nrisks in mind\n\u2022 Data Security (PR.DS): Data are managed consistent with the organization\u2019s risk strategy to\nprotect the confidentiality, integrity, and availability of information\no PR.DS-01: The confidentiality, integrity, and availability of data-at-rest are protected\no PR.DS-02: The confidentiality, integrity, and availability of data-in-transit are protected\no PR.DS-10: The confidentiality, integrity, and availability of data-in-use are protected\no PR.DS-11: Backups of data are created, protected, maintained, and tested\n\u2022 Platform Security (PR.PS): The hardware, software (e.g., firmware, operating systems,\napplications), and services of physical and virtual platforms are managed consistent with\nthe organization\u2019s risk strategy to protect their confidentiality, integrity, and availability\n\n[S2] (NIST.CSWP.29.pdf, p. 9) \u2014 Fig. 1. CSF Core structure\n\u2022 PROTECT (PR) \u2014 Safeguards to manage the organization\u2019s cybersecurity risks are used.\nOnce assets and risks are identified and prioritized, PROTECT supports the ability to\nsecure those assets to prevent or lower the likelihood and impact of adverse\ncybersecurity events, as well as to increase the likelihood and impact of taking\nadvantage of opportunities. Outcomes covered by this Function include identity\nmanagement, authentication, and access control; awareness and training; data security;\nplatform security (i.e., securing the hardware, software, and services of physical and\nvirtual platforms); and the resilience of technology infrastructure.\n\u2022 DETECT (DE) \u2014 Possible cybersecurity attacks and compromises are found and analyzed.\nDETECT enables the timely discovery and analysis of anomalies, indicators of\ncompromise, and other potentially adverse events that may indicate that cybersecurity\nattacks and incidents are occurring. This Function supports successful incident response\nand recovery activities.\n\u2022 RESPOND (RS) \u2014 Actions regarding a detected cybersecurity incident are taken. RESPOND\nsupports the ability to contain the effects of cybersecurity incidents. Outcomes within\nthis Function cover incident management, analysis, mitigation, reporting, and\ncommunication.\n\u2022 RECOVER (RC) \u2014 Assets and operations affected by a cybersecurity incident are restored.\nRECOVER supports the timely restoration of normal operations to reduce the effects of\ncybersecurity incidents and enable appropriate communication during recovery efforts.\n\n[S3] (NIST.SP.800-61r3.pdf, p. 30) \u2014 Table 2. CSF 2.0 Community Profile part 1: Preparation and Lessons Learned\nData are managed consistent\nwith the organization\u2019s risk\nstrategy to protect the\nconfidentiality, integrity, and\navailability of information\nMedium\nN1: See the notes for PR.\nPR.DS-01\nThe confidentiality, integrity,\nand availability of data-at-rest\nare protected\nMedium\nN1: See the notes for PR.\nPR.DS-02\nThe confidentiality, integrity,\nand availability of data-intransit are protected\nMedium\nN1: See the notes for PR.\nPR.DS-10\nThe confidentiality, integrity,\nand availability of data-in-use\nare protected\nPR.DS-11\nBackups of data are created,\nprotected, maintained, and\ntested\nMedium\nN1: See the notes for PR.\nHigh\nN1: Backups can be particularly important\nfor recovery purposes when data integrity\nor availability is affected.\nN1: See the notes for PR.\nPR.PS (Platform\nSecurity)\nThe hardware, software (e.g.,\nfirmware, operating systems,\napplications), and services of\nphysical and virtual platforms\nare managed consistent with\nthe organization\u2019s risk strategy\nto protect their confidentiality,\nintegrity, and availability\nMedium\nN1: See the notes for PR.\nPR.PS-01\nConfiguration management\npractices are established and\napplied\nMedium\nN1: See the notes for PR.\nPR.PS-02\nSoftware is maintained,\nreplaced, and removed\ncommensurate with risk\nMedium\nN1: See the notes for PR.\nPR.PS-03\nHardware is maintained,\nreplaced, and removed\ncommensurate with risk\nPR.PS-04\nLog records are generated and\nmade available for continuous\nmonitoring\nMedium\nN1: See the notes for PR.\n\n[S4] (NIST.CSWP.29.pdf, p. 25-26) \u2014 Table 1. CSF 2.0 Core Function and Category names and identifiers\no PR.PS-01: Configuration management practices are established and applied\no PR.PS-02: Software is maintained, replaced, and removed commensurate with risk\no PR.PS-03: Hardware is maintained, replaced, and removed commensurate with risk\no PR.PS-04: Log records are generated and made available for continuous monitoring\no PR.PS-05: Installation and execution of unauthorized software are prevented\no PR.PS-06: Secure software development practices are integrated, and their performance\nis monitored throughout the software development life cycle\n\u2022 Technology Infrastructure Resilience (PR.IR): Security architectures are managed with the\norganization\u2019s risk strategy to protect asset confidentiality, integrity, and availability, and\norganizational resilience\no PR.IR-01: Networks and environments are protected from unauthorized logical access\nand usage\n20\nNIST CSWP 29\nThe NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\no PR.IR-02: The organization\u2019s technology assets are protected from environmental\nthreats\no PR.IR-03: Mechanisms are implemented to achieve resilience requirements in normal\nand adverse situations\no PR.IR-04: Adequate resource capacity to ensure availability is maintained\nDETECT (DE): Possible cybersecurity attacks and compromises are found and analyzed\n\u2022 Continuous Monitoring (DE.CM): Assets are monitored to find anomalies, indicators of\ncompromise, and other potentially adverse events\no DE.CM-01: Networks and network services are monitored to find potentially adverse\nevents\no DE.CM-02: The physical environment is monitored to find potentially adverse events\no DE.CM-03: Personnel activity and technology usage are monitored to find potentially\nadverse events\no DE.CM-06: External service provider activities and services are monitored to find\npotentially adverse events",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.CSWP.29",
+          "document_name": "NIST.CSWP.29.pdf",
+          "page_start": 25,
+          "page_end": 25
+        },
+        {
+          "label": "S2",
+          "document_id": "eval-NIST.CSWP.29",
+          "document_name": "NIST.CSWP.29.pdf",
+          "page_start": 9,
+          "page_end": 9
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 4273.100457852706,
+      "total_ms": 6673.577375011519,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8183572079173711,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer identifies the term as platform security, matching the reference exactly. The extra detail about the PR.PS Category is correct and consistent with CSF 2.0."
+    },
+    {
+      "id": "q067",
+      "question": "What does a gap in the numbering of CSF 2.0 Core Subcategories indicate?",
+      "answer": "Gaps in the numbering of CSF 2.0 Core Subcategories indicate CSF 1.1 Subcategories that were relocated in CSF 2.0 [p. 20]. The numbering is intentionally not sequential [p. 20].",
+      "context": "[S1] (NIST.CSWP.29.pdf, p. 20) \u2014 Appendix A. CSF Core\nThis appendix describes the Functions, Categories, and Subcategories of the CSF Core. Table 1\nlists the CSF 2.0 Core Function and Category names and unique alphabetic identifiers. Each\nFunction name in the table is linked to its portion of the appendix. The order of Functions,\nCategories, and Subcategories of the Core is not alphabetical; it is intended to resonate most\nwith those charged with operationalizing risk management within an organization. The\nnumbering of the Subcategories is intentionally not sequential; gaps in numbering indicate CSF\n1.1 Subcategories that were relocated in CSF 2.0.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.CSWP.29",
+          "document_name": "NIST.CSWP.29.pdf",
+          "page_start": 20,
+          "page_end": 20
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3486.4266249351203,
+      "total_ms": 5298.226833110675,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.9273922344166584,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer states both key facts from the reference: gaps indicate CSF 1.1 Subcategories relocated in CSF 2.0, and the numbering is intentionally not sequential. Nothing contradicts the reference."
+    },
+    {
+      "id": "q071",
+      "question": "What is the depreciation limit for the first tax year for a passenger automobile placed in service in 2025 when the Code section 168(k) additional first-year depreciation deduction applies?",
+      "answer": "For a passenger automobile acquired after September 27, 2017, and placed in service in 2025, where the Code section 168(k) additional first-year depreciation deduction applies, the first-tax-year limit is $20,200 [p. 23][p. 1].\n\nThe limits for later years are $19,600 for the second year, $11,800 for the third year, and $7,060 for each succeeding year [p. 1]. These figures come from Revenue Procedure 2025-16, Table 1 [p. 1].\n\nThe limit is reduced if business use of the vehicle is less than 100% [pp. 29-30].",
+      "context": "[S1] (p463.pdf, p. 23) \u2014 Section 179 Deduction\nLimit on total section 179 deduction, special depreciation allowance, and depreciation deduction.\nThe depreciation limitations for passenger automobiles\nacquired after September 27, 2017, and placed in service\nduring calendar year 2025, for which the Code section\n168(k) additional first-year depreciation deduction applies\nare first tax year, $20,200; second tax year, $19,600; third\ntax year, $11,800; and each succeeding year, $7,060. See\nRevenue Procedure 2025-16, Table 1.\n\u2022 The amount of the section 179 deduction;\n\u2022 The section 179 deduction for sport utility and certain\nother vehicles; and\n\u2022 The total amount of the section 179 deduction, special\ndepreciation allowance, and depreciation deduction\n(discussed later) you can claim for a qualified property.\nLimit on the amount of the section 179 deduction.\nFor tax years beginning in 2025, the total amount you can\nelect to deduct under section 179 can\u2019t be more than\n$2,500,000.\nThe depreciation limitations for passenger automobiles\nplaced in service during calendar year 2025 for which no\nCode section 168(k) additional first-year depreciation deduction applies are first-tax year, $12,200; second tax\nyear, $19,600; third tax year, $11,800; and each succeeding year, $7,060. See Revenue Procedure 2025-16, Table 2.\nThe limit is reduced if your business use of the vehicle\nis less than 100%. See Depreciation Limits, later, for more\ninformation.\n\n[S2] (p463.pdf, p. 1-2) \u2014 Future Developments / What\u2019s New\nThe depreciation limitations for passenger automobiles\nplaced in service during calendar year 2025 for which no\nCode section 168(k) additional first-year depreciation deduction applies are first tax year, $12,200; second tax\nyear, $19,600; third tax year, $11,800; and each succeeding year, $7,060. See Revenue Procedure 2025-16, Table 2.\nPublication 463 (2025) Catalog Number 11081L\nFeb 27, 2026\nDepartment of the Treasury Internal Revenue Service www.irs.gov\nA working condition fringe benefit is any property or\nservice provided to you by your employer, the cost of\nwhich would be allowable as an employee business expense deduction if you had paid for it.\nA qualified nonpersonal use vehicle is one that isn\u2019t\nlikely to be used more than minimally for personal purposes because of its design. See Qualified nonpersonal use\nvehicles under Actual Car Expenses in chapter 4.\nSection 179 deduction. For tax years beginning in\n2025, the aggregate cost of any Code section 179 property that a taxpayer elects to treat as an expense cannot\nexceed $2,500,000 and the cost of any sport utility vehicle\nthat may be taken into account under Code section 179\ncannot exceed $31,300. The $2,500,000 limitation is reduced (but not below zero) by the amount by which the\ncost of Code section 179 property placed in service during the 2025 tax year exceeds $4,000,000. (See Revenue\nProcedure 2025-32.)\n\n[S3] (p463.pdf, p. 1) \u2014 Future Developments / What\u2019s New\nFor 2025, the first-year special (\u201cbonus\u201d) depreciation\nallowance on qualified property (including cars, trucks,\nand vans) is 100% for qualified property acquired and\nplaced in service after January 19, 2025. However, the\nspecial depreciation allowance remains 40% for qualified\nproperty placed in service during 2025 that is acquired after September 27, 2017, and before January 20, 2025.\nSpecial depreciation allowance is explained in chapter 4.\nStandard mileage rate. For 2025, the standard mileage\nrate for the cost of operating your car for business use is\n70 cents ($0.70) per mile. Car expenses and use of the\nstandard mileage rate are explained in chapter 4.\nDepreciation limits on cars, trucks, and vans. The depreciation limitations for passenger automobiles acquired\nafter September 27, 2017, and placed in service during\ncalendar year 2025, for which the Code section 168(k) additional first-year depreciation deduction applies are first\ntax year, $20,200; second tax year, $19,600; third tax\nyear, $11,800; and each succeeding year, $7,060. See\nRevenue Procedure 2025-16, Table 1. Depreciation limits\nare explained in chapter 4.\n\u2022 IRS.gov/Korean (\ud55c\uad6d\uc5b4)\n\u2022 IRS.gov/Russian (P\u0443\u0441\u0441\u043a\u0438\u0439)\n\u2022 IRS.gov/Vietnamese (Ti\u1ebfng Vi\u1ec7t)\nGet forms and other information faster and easier at:\n\u2022 IRS.gov (English)\n\u2022 IRS.gov/Spanish (Espa\u00f1ol)\n\u2022 IRS.gov/Chinese (\u4e2d\u6587)\n\n[S4] (p463.pdf, p. 29-30) \u2014 Maximum Depreciation Deduction for Cars / Placed in Service Prior to 2018 / 2018\nReduction for personal use. The depreciation limits are\nreduced based on your percentage of personal use. If you\nuse a car less than 100% in your business or work, you\nmust determine the depreciation deduction limit by multiplying the limit amount by the percentage of business and\ninvestment use during the tax year.\nSection 179 deduction. The section 179 deduction is\ntreated as a depreciation deduction. If you acquired a passenger automobile (including trucks and vans) after September 27, 2017, and placed it in service in 2025, use it\nonly for business, and choose the section 179 deduction,\nthe special depreciation allowance and depreciation deduction for that vehicle for 2025 is limited to $20,200.\nExample. On September 4, 2025, you bought and\nplaced in service a used car for $15,000. You used it 60%\nfor your business, and you choose to take a section 179\nPublication 463 (2025)\nChapter 4\nTransportation\n29\ndeduction for the car. The car isn\u2019t qualified property for\npurposes of the special depreciation allowance.\nor Later table, earlier, for the applicable tax year to figure\nyour depreciation deductions during the recovery period.\nYour depreciation deductions were subject to the depreciation limits, so you will have unrecovered basis at the end\nof the recovery period as shown in the following table.\nBefore applying the limit, you figure your maximum section 179 deduction to be $9,000. This is the cost of your\nqualifying property (up to the maximum $2,500,000\namount) multiplied by your business use ($15,000 \u00d7 60%\n(0.60)).",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-p463",
+          "document_name": "p463.pdf",
+          "page_start": 23,
+          "page_end": 23
+        },
+        {
+          "label": "S3",
+          "document_id": "eval-p463",
+          "document_name": "p463.pdf",
+          "page_start": 1,
+          "page_end": 1
+        },
+        {
+          "label": "S4",
+          "document_id": "eval-p463",
+          "document_name": "p463.pdf",
+          "page_start": 29,
+          "page_end": 30
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3378.3092498779297,
+      "total_ms": 5421.778999967501,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8497174384603824,
+      "context_precision": 0.8055555555555555,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": false,
+      "not_found": false,
+      "judge_reason": "The answer states the first-year limit as $20,200 with section 168(k) applying, which matches the reference. The extra details (later-year limits, Rev. Proc. 2025-16, business-use reduction) are consistent and do not contradict it. It omits the $12,200 figure for when no 168(k) applies, but that is not what the question asks for."
+    },
+    {
+      "id": "q075",
+      "question": "Which CSF 2.0 Protect subcategory covers the creation, protection, maintenance, and testing of data backups?",
+      "answer": "**PR.DS-11** covers this. It states that \"Backups of data are created, protected, maintained, and tested\" [NIST.CSWP.29.pdf, p. 25]. It falls under the Data Security (PR.DS) category [NIST.CSWP.29.pdf, p. 25].\n\nThe NIST SP 800-61r3 Community Profile rates it **High** priority, noting that backups can be particularly important for recovery when data integrity or availability is affected [NIST.SP.800-61r3.pdf, p. 30].",
+      "context": "[S1] (NIST.SP.800-61r3.pdf, p. 30) \u2014 Table 2. CSF 2.0 Community Profile part 1: Preparation and Lessons Learned\nData are managed consistent\nwith the organization\u2019s risk\nstrategy to protect the\nconfidentiality, integrity, and\navailability of information\nMedium\nN1: See the notes for PR.\nPR.DS-01\nThe confidentiality, integrity,\nand availability of data-at-rest\nare protected\nMedium\nN1: See the notes for PR.\nPR.DS-02\nThe confidentiality, integrity,\nand availability of data-intransit are protected\nMedium\nN1: See the notes for PR.\nPR.DS-10\nThe confidentiality, integrity,\nand availability of data-in-use\nare protected\nPR.DS-11\nBackups of data are created,\nprotected, maintained, and\ntested\nMedium\nN1: See the notes for PR.\nHigh\nN1: Backups can be particularly important\nfor recovery purposes when data integrity\nor availability is affected.\nN1: See the notes for PR.\nPR.PS (Platform\nSecurity)\nThe hardware, software (e.g.,\nfirmware, operating systems,\napplications), and services of\nphysical and virtual platforms\nare managed consistent with\nthe organization\u2019s risk strategy\nto protect their confidentiality,\nintegrity, and availability\nMedium\nN1: See the notes for PR.\nPR.PS-01\nConfiguration management\npractices are established and\napplied\nMedium\nN1: See the notes for PR.\nPR.PS-02\nSoftware is maintained,\nreplaced, and removed\ncommensurate with risk\nMedium\nN1: See the notes for PR.\nPR.PS-03\nHardware is maintained,\nreplaced, and removed\ncommensurate with risk\nPR.PS-04\nLog records are generated and\nmade available for continuous\nmonitoring\nMedium\nN1: See the notes for PR.\n\n[S2] (NIST.CSWP.29.pdf, p. 25) \u2014 Table 1. CSF 2.0 Core Function and Category names and identifiers\nNIST CSWP 29\nThe NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024\no PR.AA-05: Access permissions, entitlements, and authorizations are defined in a policy,\nmanaged, enforced, and reviewed, and incorporate the principles of least privilege and\nseparation of duties\no PR.AA-06: Physical access to assets is managed, monitored, and enforced\ncommensurate with risk\n\u2022 Awareness and Training (PR.AT): The organization\u2019s personnel are provided with\ncybersecurity awareness and training so that they can perform their cybersecurity-related\ntasks\no PR.AT-01: Personnel are provided with awareness and training so that they possess the\nknowledge and skills to perform general tasks with cybersecurity risks in mind\no PR.AT-02: Individuals in specialized roles are provided with awareness and training so\nthat they possess the knowledge and skills to perform relevant tasks with cybersecurity\nrisks in mind\n\u2022 Data Security (PR.DS): Data are managed consistent with the organization\u2019s risk strategy to\nprotect the confidentiality, integrity, and availability of information\no PR.DS-01: The confidentiality, integrity, and availability of data-at-rest are protected\no PR.DS-02: The confidentiality, integrity, and availability of data-in-transit are protected\no PR.DS-10: The confidentiality, integrity, and availability of data-in-use are protected\no PR.DS-11: Backups of data are created, protected, maintained, and tested\n\u2022 Platform Security (PR.PS): The hardware, software (e.g., firmware, operating systems,\napplications), and services of physical and virtual platforms are managed consistent with\nthe organization\u2019s risk strategy to protect their confidentiality, integrity, and availability",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.SP.800-61r3",
+          "document_name": "NIST.SP.800-61r3.pdf",
+          "page_start": 30,
+          "page_end": 30
+        },
+        {
+          "label": "S2",
+          "document_id": "eval-NIST.CSWP.29",
+          "document_name": "NIST.CSWP.29.pdf",
+          "page_start": 25,
+          "page_end": 25
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3527.282709022984,
+      "total_ms": 5930.69558404386,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.7283615220515739,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer identifies PR.DS-11 under Data Security (PR.DS) and quotes the backup statement, matching the reference. The extra detail about the SP 800-61r3 priority is additional and does not contradict it."
+    },
+    {
+      "id": "q079",
+      "question": "Why are usability considerations for biometrics not included in Table 10-1 of NIST SP 800-63B?",
+      "answer": "Biometrics are only allowed as an activation factor in multi-factor authentication solutions, so their usability considerations aren't included in Table 10-1 [pp. 68-69]. They are discussed in Section 10.4 instead [pp. 68-69].",
+      "context": "[S1] (NIST.SP.800-63b.pdf, p. 68-69) \u2014 Summary of Usability Considerations\nTable 10-1 summarizes the usability considerations for typical usage and intermittent events for\neach authenticator type. Many of the usability considerations for typical usage apply to most of\nthe authenticator types, as demonstrated in the rows. The table highlights common and divergent\nusability characteristics across the authenticator types. Each column allows readers to easily\nidentify the usability attributes to address for each authenticator. Depending on users\u2019 goals and\ncontext of use, certain attributes may be valued over others. Whenever possible, provide\nalternative authenticator types and allow users to choose between them.\n57\nNIST SP 800-63B\nDIGITAL IDENTITY GUIDELINES:\nAUTHENTICATION & LIFECYCLE MANAGEMENT\nMulti-factor authenticators (e.g., multi-factor OTP devices, multi-factor cryptographic software,\nand multi-factor cryptographic devices) also inherit their secondary factor\u2019s usability\nconsiderations. As biometrics are only allowed as an activation factor in multi-factor\nauthentication solutions, usability considerations for biometrics are not included in Table 10-1\nand are discussed in Section 10.4.",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.SP.800-63b",
+          "document_name": "NIST.SP.800-63b.pdf",
+          "page_start": 68,
+          "page_end": 69
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3211.1818331759423,
+      "total_ms": 4997.129291063175,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8220801298009898,
+      "context_precision": 0.8333333333333333,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer matches the reference: biometrics are only allowed as an activation factor in multi-factor authentication, so their usability considerations are covered in Section 10.4 rather than Table 10-1. The page citations are extra detail and do not contradict anything."
+    },
+    {
+      "id": "q083",
+      "question": "In the NIST example of predictable responses to composition rules, what password does a user who would have chosen \"password\" likely pick when required to include an uppercase letter, a number, and a symbol?",
+      "answer": "According to the passage, a user who would have chosen \"password\" is relatively likely to choose \"Password1!\" if a symbol is also required, in addition to an uppercase letter and a number [p. 79]. With only an uppercase letter and a number required, the likely choice is \"Password1\" [p. 79].",
+      "context": "[S1] (NIST.SP.800-63b.pdf, p. 79) \u2014 A.3 Complexity\nAs noted above, composition rules are commonly used in an attempt to increase the difficulty of\nguessing user-chosen passwords. Research has shown, however, that users respond in very\npredictable ways to the requirements imposed by composition rules [Policies]. For example, a\nuser that might have chosen \u201cpassword\u201d as their password would be relatively likely to choose\n\u201cPassword1\u201d if required to include an uppercase letter and a number, or \u201cPassword1!\u201d if a\nsymbol is also required.\nUsers also express frustration when attempts to create complex passwords are rejected by online\nservices. Many services reject passwords with spaces and various special characters. In some\ncases, the special characters that are not accepted might be an effort to avoid attacks like SQL\ninjection that depend on those characters. But a properly hashed password would not be sent\nintact to a database in any case, so such precautions are unnecessary. Users should also be able to\ninclude space characters to allow the use of phrases. Spaces themselves, however, add little to\nthe complexity of passwords and may introduce usability issues (e.g., the undetected use of two\nspaces rather than one), so it may be beneficial to remove repeated spaces in typed passwords\nprior to verification.\nThis publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-63b",
+      "sources": [
+        {
+          "label": "S1",
+          "document_id": "eval-NIST.SP.800-63b",
+          "document_name": "NIST.SP.800-63b.pdf",
+          "page_start": 79,
+          "page_end": 79
+        }
+      ],
+      "route": "retrieve",
+      "ttft_ms": 3207.054042024538,
+      "total_ms": 4755.586958024651,
+      "faithfulness": 1.0,
+      "response_relevancy": 0.8474800162384498,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "correctness": 5,
+      "correct": true,
+      "citation_ok": true,
+      "not_found": false,
+      "judge_reason": "The answer gives \"Password1!\" for the three-rule case and \"Password1\" for the two-rule case, matching the reference exactly. The page citation is extra detail and does not contradict anything."
+    }
+  ]
+}

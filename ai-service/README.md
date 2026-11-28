@@ -6,6 +6,22 @@ it retrieved is relevant, uses tools for whole-document work, verifies its answe
 against the sources and cites pages. The Next.js app calls it when
 `AI_SERVICE_URL` is set and keeps the old pipeline otherwise.
 
+## Models
+
+| job | model | why |
+|---|---|---|
+| answers, tool loop | Claude Sonnet 5.5, effort `low` | quality where the user reads it |
+| routing, relevance grading, query rewrite, grounding check, summary map step | Claude Haiku 5.5, effort `low` | many small structured calls; 20x cheaper per token |
+| eval judge | Claude Sonnet 5.5, effort `low` | steadier scores than a small judge |
+| embeddings | `BAAI/bge-base-en-v1.5` (768 dims), local | Anthropic has no embeddings API; local means no key, no per-token cost, and document text isn't sent anywhere to be embedded |
+| reranker (optional) | `BAAI/bge-reranker-v2-m3` local, or Cohere `rerank-v5.0-fast` | |
+
+All are set by env vars (`CHAT_MODEL`, `FAST_MODEL`, `JUDGE_MODEL`, `ANSWER_EFFORT`,
+`EMBEDDING_MODEL` + `EMBEDDING_DIMS`). Structured outputs use the API's JSON
+schema output rather than forced tool calls, which Sonnet 5.5 doesn't support.
+Changing the embedding model means re-embedding; the service refuses to start if
+the stored vector size doesn't match.
+
 ## Architecture
 
 ```mermaid
@@ -111,9 +127,9 @@ flowchart TD
 ## Run it locally
 
 ```bash
-cp .env.example .env          # add OPENAI_API_KEY
+cp .env.example .env          # add ANTHROPIC_API_KEY
 docker compose up -d db
-uv sync --extra local-rerank  # drop the extra if you don't want the local reranker
+uv sync                       # first ingest downloads the embedding model (~440 MB)
 make test
 make api                      # http://localhost:8000/docs
 make worker                   # in another terminal
@@ -139,7 +155,8 @@ AI_SERVICE_TOKEN=<same value as SERVICE_TOKEN in the service>
 
 The service needs `ENV=production`, `AUTH_MODE=kinde`, `KINDE_ISSUER_URL`,
 `SERVICE_TOKEN`, `DATABASE_URL` (Neon works; set `DB_POOLED=true` with its pooler),
-`OPENAI_API_KEY`, and optionally the Langfuse and Cohere keys. Deploy the image
+`ANTHROPIC_API_KEY`, and optionally the Langfuse and Cohere keys. The image bakes in
+the embedding model and uses CPU-only torch. Deploy the image
 twice: once as the API and once as the worker (`python -m app.worker`).
 
 ## Evals
@@ -169,43 +186,81 @@ make eval                 # retrieval matrix + end-to-end agent, report in evals
   dataset (`blistro-rag-dev` or `blistro-rag-test`) and logs the run with
   `dataset.run_experiment`, so runs can be compared in the UI.
 - **CI:** runs lint and tests (with a pgvector service) on every change. On pull
-  requests it also runs a 15-question smoke eval when the `OPENAI_API_KEY` secret
+  requests it also runs a 15-question smoke eval when the `ANTHROPIC_API_KEY` secret
   is set.
 
-Results: see `evals/results/` (written by `make eval`).
+### Results (2026-11-28)
+
+84 questions over 7 PDFs (63 dev, 21 held-out test). Embeddings
+`bge-base-en-v1.5`, local; answers Sonnet 5.5, small steps Haiku 5.5, judge
+Sonnet 5.5; no reranker. Full reports:
+[dev](evals/results/dev-20261128-1530.md), [test](evals/results/test-20261128-1532.md).
+
+**Retrieval, recall@5 (dev / test):**
+
+| strategy | vector | full-text | hybrid (RRF) |
+|---|---|---|---|
+| fixed | 0.937 / 0.762 | 0.730 / 0.857 | 0.857 / 0.857 |
+| recursive | 0.937 / 0.810 | 0.730 / 0.905 | **0.921 / 0.952** |
+| semantic | 0.905 / 0.857 | 0.698 / 0.762 | 0.794 / 0.857 |
+
+- Vector search alone edges hybrid on dev by one question, but drops to 0.810 on
+  the held-out set, where exact terms mattered more. Recursive + hybrid is the
+  only configuration near the top of both, so it is the service default.
+- Semantic chunking was the weakest with hybrid search. Its chunks vary a lot in
+  length, which skews full-text ranking.
+- The test split is 21 questions: one question moves recall by 0.048, so read
+  these as directions, not precise values.
+
+**End-to-end agent (recursive/hybrid, dev / test):**
+
+| metric | dev | test |
+|---|---|---|
+| correct (judge score >= 4 of 5) | 90.5% | 90.5% |
+| faithfulness | 98.0% | 100% |
+| context recall@5 | 0.942 | 0.905 |
+| context precision@5 | 0.713 | 0.789 |
+| citation points at the gold page | 87.3% | 90.5% |
+| answered "not found" | 3.2% | 0% |
+| time to first token p50 / p95 | 3.6 / 4.8 s | 3.7 / 5.1 s |
+| total time p50 / p95 | 6.0 / 10.0 s | 6.4 / 9.2 s |
 
 ## Performance
 
 `scripts/explain_queries.py` runs `EXPLAIN ANALYZE` on the two retrieval queries
 against a synthetic 60,000-chunk table: 200 users with skewed sizes and
-1536-dim vectors. Full output: [evals/results/explain.md](evals/results/explain.md).
+768-dim vectors. Full output: [evals/results/explain.md](evals/results/explain.md).
 
 **Vector search filtered by user (top 5).** This found a correctness bug, not
 only a speed problem:
 
 | case | user (chunks) | ms | rows |
 |---|---|---|---|
-| no vector index (btree on user, then sort) | 10,155 | 97.8 | 5 |
-| HNSW, plain scan | 10,155 | 1.5 | **3** |
-| HNSW, plain scan | 39 | 1.4 | **0** |
-| HNSW + iterative scan | 10,155 | 3.2 | 5 |
-| HNSW + iterative scan + btree on user (what the service uses) | 39 / 10,155 | 0.3 / 3.6 | 5 / 5 |
+| no vector index (btree on user, then sort) | 10,155 | 55.8 | 5 |
+| HNSW, plain scan | 10,155 | 1.1 | 5 |
+| HNSW, plain scan | 39 | 1.0 | **0** |
+| HNSW + iterative scan, forced | 39 | 89.3 | 5 |
+| HNSW + iterative scan + btree on user (what the service uses) | 39 / 10,155 | 0.2 / 3.4 | 5 / 5 |
 
 - **Why rows go missing:** a plain HNSW scan takes `ef_search` nearest
   candidates first, then drops the ones that belong to other users. A small
   user's chunks are rarely among them, so their search came back empty.
 - **The fix:** `hnsw.iterative_scan = relaxed_order` (pgvector 0.8) keeps
   scanning until k rows pass the filter.
-- **Why the btree stays:** with the user btree in place as well, the planner
-  uses it for small users. Small users get 0.3 ms instead of a long iterative
-  scan, and large users get HNSW.
+- **Why the btree stays:** forcing the iterative HNSW scan for a 39-chunk user
+  costs 89 ms, because it walks much of the graph to find 5 matches. With the
+  user btree in place as well, the planner reads that user's 39 rows directly
+  (0.2 ms), and large users still get HNSW (3.4 ms).
 
 **Full-text search for a rare exact term:**
 
-- Without an index: 17.5 ms, a sequential scan.
+- Without an index: 15.7 ms, a sequential scan.
 - With a GIN index on the generated `tsvector` column: 0.2 ms.
 
-Time to first token (p50/p95) comes from `make eval`.
+Time to first token is 3.6 s p50 (see Results). Most of it is the two Haiku
+calls before generation (route, then grade), about 1.5 s each. The first request
+after a start also loads the embedding model, about 15 s; the Docker image bakes
+the model in, so that is a load from disk, not a download.
 
 ## Prompts and tracing
 

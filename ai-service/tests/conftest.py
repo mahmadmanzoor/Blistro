@@ -1,13 +1,13 @@
 import os
 
-# Tests never call OpenAI or Langfuse, and never read the developer's .env.
+# Tests never call the Anthropic API or Langfuse, and never read the developer's .env.
 os.environ.update(
     {
         "ENV": "test",
         "AUTH_MODE": "dev",
         "EMBEDDINGS_PROVIDER": "fake",
         "RERANK_PROVIDER": "none",
-        "OPENAI_API_KEY": "sk-test-not-used",
+        "ANTHROPIC_API_KEY": "sk-ant-test-not-used",
         "LANGFUSE_PUBLIC_KEY": "",
         "LANGFUSE_SECRET_KEY": "",
         "COHERE_API_KEY": "",

@@ -37,7 +37,7 @@ from pydantic import BaseModel, Field
 
 from app import retrieval
 from app.agent import prompts
-from app.agent.llm import chat_model
+from app.agent.llm import JSON, chat_model
 from app.agent.tools import TOOLS
 from app.observability import get_chat_prompt
 
@@ -102,8 +102,7 @@ def _history(messages: list[AnyMessage], turns: int = 6) -> str:
     if not recent:
         return "(none)"
     return "\n".join(
-        f"{'User' if isinstance(m, HumanMessage) else 'Assistant'}: {str(m.content)[:800]}"
-        for m in recent
+        f"{'User' if isinstance(m, HumanMessage) else 'Assistant'}: {m.text[:800]}" for m in recent
     )
 
 
@@ -130,7 +129,7 @@ def _scope(config: RunnableConfig) -> tuple[str, list[str]]:
 
 
 async def route(state: AgentState, config: RunnableConfig) -> dict:
-    question = str(state["messages"][-1].content)
+    question = state["messages"][-1].text
     reset = {
         "scratch": [RemoveMessage(id=REMOVE_ALL_MESSAGES)],
         "hits": [],
@@ -146,7 +145,11 @@ async def route(state: AgentState, config: RunnableConfig) -> dict:
     }
     msgs, meta = _prompt("blistro-router", history=_history(state["messages"]), question=question)
     try:
-        decision = await chat_model().with_structured_output(Route).ainvoke(msgs, config)
+        decision = (
+            await chat_model(fast=True, effort="low")
+            .with_structured_output(Route, method=JSON)
+            .ainvoke(msgs, config)
+        )
         return {
             **reset,
             "route": decision.route,
@@ -175,7 +178,11 @@ async def grade(state: AgentState, config: RunnableConfig) -> dict:
         "blistro-grader", question=state["question"], passages=_label_passages(hits)
     )
     try:
-        result = await chat_model().with_structured_output(Grade).ainvoke(msgs, config)
+        result = (
+            await chat_model(fast=True, effort="low")
+            .with_structured_output(Grade, method=JSON)
+            .ainvoke(msgs, config)
+        )
         keep = {int(x.lstrip("Ss")) for x in result.relevant_ids if x.lstrip("Ss").isdigit()}
         kept = [h for i, h in enumerate(hits, start=1) if i in keep]
     except Exception:  # noqa: BLE001 - grader failure: keep everything rather than drop answers
@@ -188,8 +195,8 @@ async def rewrite(state: AgentState, config: RunnableConfig) -> dict:
     _progress("Rephrasing the search")
     msgs, _ = _prompt("blistro-rewrite", question=state["question"])
     try:
-        msg = await chat_model().ainvoke(msgs, config)
-        query = str(msg.content).strip().strip('"') or state["question"]
+        msg = await chat_model(fast=True, effort="low").ainvoke(msgs, config)
+        query = msg.text.strip().strip('"') or state["question"]
     except Exception:  # noqa: BLE001 - search again with the original wording
         log.warning("rewrite failed; reusing the question", exc_info=True)
         query = state["question"]
@@ -227,7 +234,7 @@ async def generate(state: AgentState, config: RunnableConfig) -> dict:
     except Exception as exc:  # noqa: BLE001
         return _model_failed(exc)
     return {
-        "answer": str(msg.content),
+        "answer": msg.text,
         "context": _label_passages(hits),
         "prompt_meta": state.get("prompt_meta", {}) | meta,
     }
@@ -264,8 +271,8 @@ async def tool_agent(state: AgentState, config: RunnableConfig) -> dict:
         "prompt_meta": state.get("prompt_meta", {}) | meta,
     }
     if not getattr(msg, "tool_calls", None):
-        tool_text = "\n\n".join(str(m.content) for m in scratch if isinstance(m, ToolMessage))
-        update |= {"answer": str(msg.content), "context": tool_text}
+        tool_text = "\n\n".join(m.text for m in scratch if isinstance(m, ToolMessage))
+        update |= {"answer": msg.text, "context": tool_text}
     return update
 
 
@@ -286,7 +293,11 @@ async def check_grounding(state: AgentState, config: RunnableConfig) -> dict:
     _progress("Double-checking the answer against the sources")
     msgs, meta = _prompt("blistro-grounding", context=context[:24000], answer=answer)
     try:
-        result = await chat_model().with_structured_output(Grounding).ainvoke(msgs, config)
+        result = (
+            await chat_model(fast=True, effort="low")
+            .with_structured_output(Grounding, method=JSON)
+            .ainvoke(msgs, config)
+        )
         grounded = result.grounded
     except Exception:  # noqa: BLE001
         log.warning("grounding check failed; accepting answer", exc_info=True)
@@ -306,7 +317,7 @@ async def direct(state: AgentState, config: RunnableConfig) -> dict:
         msg = await llm.ainvoke([*msgs, *_history_messages(state), state["messages"][-1]], config)
     except Exception as exc:  # noqa: BLE001
         return _model_failed(exc)
-    return {"answer": str(msg.content)}
+    return {"answer": msg.text}
 
 
 async def not_found(state: AgentState) -> dict:

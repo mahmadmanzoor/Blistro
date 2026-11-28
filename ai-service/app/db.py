@@ -67,9 +67,23 @@ async def transaction() -> AsyncIterator[AsyncConnection]:
 
 
 async def migrate() -> None:
-    sql = SCHEMA_PATH.read_text()
+    dims = int(get_settings().embedding_dims)
+    sql = SCHEMA_PATH.read_text().replace("{{EMBEDDING_DIMS}}", str(dims))
     async with connection() as conn:
         await conn.execute(sql)
+        # `create table if not exists` won't change an existing column, so a model
+        # with a different size would fail on insert. Fail at startup instead.
+        cur = await conn.execute(
+            """select atttypmod from pg_attribute
+               where attrelid = 'rag_chunks'::regclass and attname = 'embedding'"""
+        )
+        row = await cur.fetchone()
+        if row and row["atttypmod"] != dims:
+            raise RuntimeError(
+                f"rag_chunks.embedding is vector({row['atttypmod']}) but EMBEDDING_DIMS={dims}. "
+                "Changing the embedding model means re-embedding: drop the rag_* tables "
+                "(or use a new database) and re-ingest."
+            )
 
 
 def to_vector_literal(vec: list[float]) -> str:

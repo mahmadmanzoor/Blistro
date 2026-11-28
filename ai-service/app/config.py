@@ -20,24 +20,34 @@ class Settings(BaseSettings):
     db_pooled: bool = False
 
     # Models
-    openai_api_key: str | None = None
-    chat_model: str = "gpt-4o-mini"
-    judge_model: str = "gpt-4o-mini"
-    embedding_model: str = "text-embedding-3-small"
-    embedding_dims: int = 1536
-    # "openai" in real use; "fake" gives deterministic hash embeddings for tests.
-    embeddings_provider: Literal["openai", "fake"] = "openai"
+    # Claude (Anthropic API) for every LLM call: routing, grading, tools, answers,
+    # grounding checks and the eval judge.
+    anthropic_api_key: str | None = None
+    # Answers and the tool loop: Sonnet 5.5. Routing, grading, rewriting,
+    # grounding checks and map-step summaries: Haiku 5.5 (20x cheaper per token).
+    chat_model: str = "claude-sonnet-5-5"
+    fast_model: str = "claude-haiku-5-5"
+    judge_model: str = "claude-sonnet-5-5"
+    answer_effort: Literal["low", "medium", "high"] = "low"
+    max_output_tokens: int = 16000
+    # Embeddings run locally (sentence-transformers); Anthropic has no embeddings
+    # API. bge-base-en-v1.5: 768 dims, 512-token input limit. "fake" = deterministic
+    # hash embeddings for tests.
+    embeddings_provider: Literal["local", "fake"] = "local"
+    embedding_model: str = "BAAI/bge-base-en-v1.5"
+    embedding_dims: int = 768
 
     # Retrieval
     active_strategy: ChunkStrategy = "recursive"
     ingest_strategies: list[ChunkStrategy] = Field(default_factory=lambda: ["recursive"])
-    chunk_tokens: int = 512
-    chunk_overlap: int = 64
+    # Counted with tiktoken; 384 leaves room under bge's 512-wordpiece limit.
+    chunk_tokens: int = 384
+    chunk_overlap: int = 48
     retrieval_k: int = 5
     retrieval_candidates: int = 30
     rrf_k: int = 60
     # Reranker: "cohere" (hosted, needs COHERE_API_KEY), "local" (cross-encoder on
-    # this machine; `uv sync --extra local-rerank`), or "none".
+    # this machine), or "none".
     rerank_provider: Literal["cohere", "local", "none"] = "cohere"
     cohere_api_key: str | None = None
     rerank_model: str = "rerank-v5.0-fast"

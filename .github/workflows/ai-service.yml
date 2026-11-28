@@ -40,13 +40,13 @@ jobs:
         with:
           version: "0.13.5"
           enable-cache: true
-      - run: uv sync --frozen
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
-      - run: uv run pytest -q
+      - run: scripts/install_deps_cpu.sh --dev
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync pytest -q
 
   eval-smoke:
-    # Small retrieval + agent eval on PRs. Needs the OPENAI_API_KEY repo secret;
+    # Small retrieval + agent eval on PRs. Needs the ANTHROPIC_API_KEY repo secret;
     # skipped (not failed) when it isn't set, e.g. on forks.
     needs: test
     if: github.event_name == 'pull_request'
@@ -64,14 +64,14 @@ jobs:
           --health-cmd "pg_isready -U blistro" --health-interval 3s --health-retries 20
     env:
       DATABASE_URL: postgresql://blistro@localhost:5432/blistro_ai
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       AUTH_MODE: dev
       RERANK_PROVIDER: none
     steps:
       - uses: actions/checkout@v4
       - name: Check for key
         id: key
-        run: echo "present=${{ secrets.OPENAI_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
+        run: echo "present=${{ secrets.ANTHROPIC_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
       - uses: astral-sh/setup-uv@v6
         if: steps.key.outputs.present == 'true'
         with:
@@ -79,10 +79,10 @@ jobs:
           enable-cache: true
       - if: steps.key.outputs.present == 'true'
         run: |
-          uv sync --frozen
+          scripts/install_deps_cpu.sh
           ./evals/corpus/fetch.sh
-          uv run python -m scripts.ingest_local evals/corpus/*.pdf --strategies recursive
-          uv run python -m evals.run_eval --limit 15 --strategies recursive --rerankers none \
+          uv run --no-sync python -m scripts.ingest_local evals/corpus/*.pdf --strategies recursive
+          uv run --no-sync python -m evals.run_eval --limit 15 --strategies recursive --rerankers none \
             | tee eval.log
           cat evals/results/*.md >> "$GITHUB_STEP_SUMMARY"
       - if: steps.key.outputs.present == 'true'

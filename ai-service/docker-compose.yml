@@ -1,5 +1,5 @@
 # Local stack: Postgres + pgvector, the API and the ingestion worker.
-#   cp .env.example .env   # add OPENAI_API_KEY
+#   cp .env.example .env   # add ANTHROPIC_API_KEY
 #   docker compose up --build
 services:
   db:

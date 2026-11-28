@@ -5,4 +5,5 @@
 __pycache__
 evals
 tests
-scripts
+scripts/*
+!scripts/install_deps_cpu.sh
