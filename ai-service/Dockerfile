@@ -10,17 +10,20 @@ WORKDIR /app
 # Dependencies first so code changes don't bust the layer cache. CPU-only torch.
 COPY pyproject.toml uv.lock .python-version ./
 COPY scripts/install_deps_cpu.sh scripts/
-RUN scripts/install_deps_cpu.sh
+# No uv cache in the layer: it would roughly double the image size.
+RUN UV_NO_CACHE=1 scripts/install_deps_cpu.sh
+RUN useradd --create-home --uid 10001 appuser
 
 # Bake the embedding model into the image so the first request doesn't download it.
 ARG EMBEDDING_MODEL=BAAI/bge-base-en-v1.5
 ENV TIKTOKEN_CACHE_DIR=/app/.cache/tiktoken
+# chown in the same layer: a separate chown layer would store the model twice.
 RUN python -c "from sentence_transformers import SentenceTransformer as S; S('${EMBEDDING_MODEL}')" \
- && python -c "import tiktoken; tiktoken.get_encoding('cl100k_base')"
+ && python -c "import tiktoken; tiktoken.get_encoding('cl100k_base')" \
+ && chown -R appuser /app/.cache
 
 COPY app ./app
 
-RUN useradd --create-home --uid 10001 appuser && chown -R appuser /app/.cache
 USER appuser
 
 EXPOSE 8000
